@@ -11,8 +11,16 @@ export const PwaInstallPrompt: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Check if dismissed previously in this session
-    const isDismissed = sessionStorage.getItem('pwa_prompt_dismissed');
+    // Check if dismissed previously or running in headless/automation environment
+    if (typeof navigator !== 'undefined' && navigator.webdriver) {
+      return;
+    }
+
+    const isDismissed =
+      sessionStorage.getItem('pwa_prompt_dismissed') ||
+      localStorage.getItem('pwa_prompt_dismissed') ||
+      window.location.search.includes('no-pwa');
+
     if (isDismissed) return;
 
     const handleBeforeInstall = (e: Event) => {
@@ -42,18 +50,19 @@ export const PwaInstallPrompt: React.FC = () => {
   const handleDismiss = () => {
     setIsVisible(false);
     sessionStorage.setItem('pwa_prompt_dismissed', 'true');
+    localStorage.setItem('pwa_prompt_dismissed', 'true');
   };
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-20 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-sm z-40 animate-in fade-in slide-in-from-bottom-5 duration-300">
+    <div className="pwa-prompt-container fixed bottom-20 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-sm z-40 animate-in fade-in slide-in-from-bottom-5 duration-300">
       <div className="glass-card bg-white/95 backdrop-blur-2xl border border-white/80 p-4 rounded-2xl shadow-2xl flex items-start gap-3">
         <div className="w-12 h-12 rounded-xl bg-forest-800 flex items-center justify-center text-white flex-shrink-0 shadow-md">
           <img
             src="/icons/icon-192x192.png"
             alt="Logo SMKN 1 Pakuan Ratu"
-            className="w-10 h-10 rounded-lg object-cover"
+            className="w-10 h-10 object-contain"
           />
         </div>
         <div className="flex-grow min-w-0">

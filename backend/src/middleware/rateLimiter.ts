@@ -6,6 +6,7 @@ export const generalLimiter = rateLimit({
   max: config.rateLimit.maxRequests,
   standardHeaders: true,
   legacyHeaders: false,
+  skip: (req) => config.env === 'development',
   message: {
     success: false,
     error: {
@@ -20,6 +21,7 @@ export const loginLimiter = rateLimit({
   max: config.rateLimit.loginMax,
   standardHeaders: true,
   legacyHeaders: false,
+  skip: (req) => config.env === 'development',
   message: {
     success: false,
     error: {

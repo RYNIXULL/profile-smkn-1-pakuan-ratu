@@ -192,7 +192,7 @@ export const ImageUploadInput: React.FC<ImageUploadInputProps> = ({
               <div className="p-3 bg-white/95 backdrop-blur-md border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0 flex-1">
                   <ImageIcon className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span className="text-[11px] font-mono text-gray-600 truncate" title={value}>
+                  <span className="text-[11px] font-sans text-gray-600 truncate" title={value}>
                     {value.startsWith('/uploads/') ? value.replace('/uploads/', '') : value}
                   </span>
                 </div>

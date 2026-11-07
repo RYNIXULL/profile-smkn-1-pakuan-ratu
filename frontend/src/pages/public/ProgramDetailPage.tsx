@@ -20,11 +20,41 @@ import { SeoHelmet } from '../../components/ui/SeoHelmet';
 import { Skeleton, SkeletonPageHeader } from '../../components/ui/Skeleton';
 
 const programIcons: Record<string, React.ReactNode> = {
-  pertanian: <Sprout className="w-8 h-8 text-emerald-600" />,
-  peternakan: <Beef className="w-8 h-8 text-amber-600" />,
-  'akuntansi-bisnis-digital': <TrendingUp className="w-8 h-8 text-blue-600" />,
-  dkv: <Palette className="w-8 h-8 text-purple-600" />,
-  tbsm: <Wrench className="w-8 h-8 text-rose-600" />,
+  pertanian: (
+    <img
+      src="/images/logo-jurusan/pertanian.png"
+      alt="Logo Jurusan ATPH"
+      className="w-12 h-12 object-contain"
+    />
+  ),
+  peternakan: (
+    <img
+      src="/images/logo-jurusan/peternakan.png"
+      alt="Logo Jurusan Peternakan"
+      className="w-12 h-12 object-contain"
+    />
+  ),
+  'akuntansi-bisnis-digital': (
+    <img
+      src="/images/logo-jurusan/akuntansi.png"
+      alt="Logo Jurusan Akuntansi"
+      className="w-12 h-12 object-contain"
+    />
+  ),
+  dkv: (
+    <img
+      src="/images/logo-jurusan/dkv.png"
+      alt="Logo Jurusan DKV"
+      className="w-12 h-12 object-contain"
+    />
+  ),
+  tbsm: (
+    <img
+      src="/images/logo-jurusan/tbsm.png"
+      alt="Logo Jurusan TBSM"
+      className="w-12 h-12 object-contain"
+    />
+  ),
 };
 
 const programImages: Record<string, string> = {

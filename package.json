@@ -20,7 +20,8 @@
     "setup": "npm install && npm run prisma:generate"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "puppeteer-core": "^25.16.0"
   },
   "author": "SMKN 1 Pakuan Ratu",
   "license": "UNLICENSED"

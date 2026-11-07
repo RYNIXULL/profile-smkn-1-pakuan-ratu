@@ -96,7 +96,7 @@ export const DEFAULT_PPDB_CONFIG = {
     {
       step: 2,
       title: 'Verifikasi Berkas Fisik',
-      desc: 'Bawa seluruh berkas asli dan fotokopi ke Posko Pendaftaran Kampus SMKN 1 Pakuan Ratu untuk divalidasi panitia.',
+      desc: 'Bawa seluruh berkas asli dan fotokopi ke Posko Pendaftaran SMKN 1 Pakuan Ratu untuk divalidasi panitia.',
     },
     {
       step: 3,

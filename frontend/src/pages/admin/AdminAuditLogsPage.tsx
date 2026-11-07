@@ -78,7 +78,7 @@ export const AdminAuditLogsPage: React.FC = () => {
                     <td className="px-6 py-4 font-semibold text-gray-800">
                       {log.resource}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap font-mono text-[11px] text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap font-sans tabular-nums text-[11px] text-gray-500">
                       {log.ipAddress || '127.0.0.1'}
                     </td>
                   </tr>

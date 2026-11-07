@@ -253,7 +253,7 @@ export const AdminDownloadsPage: React.FC = () => {
                 value={fileUrl}
                 onChange={(e) => setFileUrl(e.target.value)}
                 placeholder="/uploads/nama-file.pdf atau https://..."
-                className="w-full px-3 py-2 rounded-xl border border-gray-200 text-gray-900 focus:outline-none focus:border-forest-700 font-mono"
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 text-gray-900 focus:outline-none focus:border-forest-700 font-sans"
               />
             </div>
             <div>

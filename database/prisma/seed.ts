@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { PrismaClient, NewsStatus } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
 
@@ -94,7 +95,7 @@ async function main() {
         'Gudang Penyimpanan Benih & Alat Mesin Pertanian (Alsintan)'
       ]),
       accentColor: '#10B981',
-      iconName: 'Sprout',
+      iconName: '/images/logo-jurusan/pertanian.png',
       imageUrl: '/images/pertanian.jpg',
       orderIndex: 1,
     },
@@ -126,7 +127,7 @@ async function main() {
         'Instalasi Biogas dari Limbah Ternak Ramah Lingkungan'
       ]),
       accentColor: '#F59E0B',
-      iconName: 'Beef',
+      iconName: '/images/logo-jurusan/peternakan.png',
       imageUrl: '/images/peternakan.jpg',
       orderIndex: 2,
     },
@@ -158,7 +159,7 @@ async function main() {
         'Perpustakaan Referensi Keuangan & Perpajakan'
       ]),
       accentColor: '#3B82F6',
-      iconName: 'TrendingUp',
+      iconName: '/images/logo-jurusan/akuntansi.png',
       imageUrl: '/images/akuntansi.jpg',
       orderIndex: 3,
     },
@@ -190,7 +191,7 @@ async function main() {
         'Galeri Display Karya Desain Kreatif Siswa'
       ]),
       accentColor: '#8B5CF6',
-      iconName: 'Palette',
+      iconName: '/images/logo-jurusan/dkv.png',
       imageUrl: '/images/dkv.jpg',
       orderIndex: 4,
     },
@@ -222,7 +223,7 @@ async function main() {
         'Gudang Sparepart & Showroom Servis Simulasi'
       ]),
       accentColor: '#EF4444',
-      iconName: 'Wrench',
+      iconName: '/images/logo-jurusan/tbsm.png',
       imageUrl: '/images/tbsm.jpg',
       orderIndex: 5,
     },
@@ -415,53 +416,95 @@ async function main() {
       slug: 'sejarah',
       content: `
         <div class="mb-6 rounded-2xl overflow-hidden shadow-md">
-          <img src="/images/campus.jpg" alt="Gedung Kampus SMKN 1 Pakuan Ratu" class="w-full h-72 sm:h-96 object-cover" />
+          <img src="/images/gerbang_sekolah.jpg" alt="Gerbang Utama SMKN 1 Pakuan Ratu" class="w-full h-72 sm:h-96 object-cover" />
         </div>
         <p>SMKN 1 Pakuan Ratu didirikan sebagai wujud komitmen luhur pemerintah dan masyarakat dalam menghadirkan pendidikan kejuruan bermutu tinggi yang berpijak pada potensi agraris dan kebutuhan industri daerah di Way Kanan, Lampung.</p>
-        <p>Berawal dari semangat mencetak generasi muda yang mandiri, terampil, dan berkarakter, sekolah ini terus bertransformasi dengan melengkapi fasilitas laboratorium berstandar industri pada lima program keahlian unggulan: Agribisnis Tanaman, Agribisnis Ternak, Akuntansi & Bisnis Digital, Desain Komunikasi Visual, dan Teknik & Bisnis Sepeda Motor.</p>
+        <p>Berawal dari semangat mencetak generasi muda yang mandiri, terampil, dan berkarakter, sekolah ini terus bertransformasi dengan melengkapi fasilitas laboratorium berstandar industri pada lima program keahlian unggulan: Agribisnis Tanaman (Pertanian), Agribisnis Ternak (Peternakan), Akuntansi dan Bisnis Digital, Desain Komunikasi Visual (DKV), dan Teknik dan Bisnis Sepeda Motor (TBSM).</p>
         <p>Kini, SMKN 1 Pakuan Ratu berdiri kokoh sebagai salah satu Pusat Keunggulan Vokasi yang diakui luas atas keberhasilan kemitraan strategisnya dengan dunia usaha dan industri terkemuka.</p>
       `,
       metaTitle: 'Sejarah SMKN 1 Pakuan Ratu - Berakar Kuat, Tumbuh Hebat',
       metaDesc: 'Sejarah perjalanan berdirinya SMK Negeri 1 Pakuan Ratu dalam mengembangkan pendidikan vokasi berkualitas di Way Kanan.',
     },
     {
-      title: 'Visi dan Misi Sekolah',
+      title: 'Visi dan Misi SMK Negeri 1 Pakuan Ratu',
       slug: 'visi-misi',
       content: `
-        <h2>Visi Sekolah</h2>
-        <p><strong>"Menjadi Sekolah Menengah Kejuruan yang Unggul, Berkarakter Luhur, Menguasai Teknologi, Berwawasan Lingkungan, dan Berdaya Saing Global Berlandaskan Potensi Daerah."</strong></p>
-        <h2>Misi Sekolah</h2>
-        <ol>
-          <li>Menyelenggarakan proses pembelajaran vokasi berbasis kompetensi dan Teaching Factory berstandar industri.</li>
-          <li>Membina karakter peserta didik yang beriman, bertaqwa, disiplin, berjiwa wirausaha, dan berintegritas tinggi.</li>
-          <li>Mengembangkan potensi lokal di bidang pertanian, peternakan, ekonomi kreatif, dan teknik secara inovatif dan berkelanjutan.</li>
-          <li>Memperluas kemitraan strategis dengan Dunia Usaha, Dunia Industri, dan Perguruan Tinggi.</li>
-          <li>Menghasilkan lulusan yang siap kerja (Bekerja), siap melanjutkan pendidikan (Melanjutkan), maupun siap mendirikan usaha mandiri (Wirausaha) - BMW.</li>
-        </ol>
+        <div class="space-y-8">
+          <div class="p-8 rounded-3xl bg-[#164B3A] text-white shadow-lg">
+            <span class="text-xs font-bold tracking-widest uppercase text-emerald-300">01 ARAH SEKOLAH</span>
+            <h3 class="text-xs font-medium tracking-wider text-emerald-200 uppercase mt-1 mb-3">Visi</h3>
+            <p class="text-xl sm:text-2xl font-serif text-white leading-relaxed">
+              &ldquo;Terwujudnya lulusan yang profesional, kompetitif, dan berkemampuan relevan dengan kebutuhan lokal maupun global dilandasi iman dan taqwa.&rdquo;
+            </p>
+            <p class="text-xs font-bold tracking-widest uppercase text-emerald-300/80 pt-3 border-t border-emerald-700/40 mt-4">SMK NEGERI 1 PAKUAN RATU</p>
+          </div>
+
+          <div class="space-y-4 pt-4">
+            <span class="text-xs font-bold tracking-widest uppercase text-[#164B3A]">02 LANGKAH STRATEGIS</span>
+            <h3 class="text-2xl font-bold text-gray-900">Misi Sekolah</h3>
+            <p class="text-sm text-gray-500">Komitmen sekolah dalam mewujudkan visi pendidikan.</p>
+            <div class="divide-y divide-gray-200 border-t border-b border-gray-200">
+              <div class="py-4">
+                <span class="font-bold text-[#164B3A]">01. Pendidikan Berkualitas</span>
+                <p class="text-sm text-gray-600 mt-1">Menyelenggarakan pendidikan dan pelatihan yang mengacu pada delapan standar pendidikan nasional.</p>
+              </div>
+              <div class="py-4">
+                <span class="font-bold text-[#164B3A]">02. Karakter dan Kreativitas</span>
+                <p class="text-sm text-gray-600 mt-1">Membina, membangun, serta mengembangkan disiplin dan kreativitas belajar siswa.</p>
+              </div>
+              <div class="py-4">
+                <span class="font-bold text-[#164B3A]">03. Kompetensi dan Kewirausahaan</span>
+                <p class="text-sm text-gray-600 mt-1">Meningkatkan kompetensi siswa yang berkarakter, cerdas, dan mampu berwirausaha serta bersaing di dunia kerja.</p>
+              </div>
+              <div class="py-4">
+                <span class="font-bold text-[#164B3A]">04. Kolaborasi Industri</span>
+                <p class="text-sm text-gray-600 mt-1">Menjalin kerja sama dengan instansi, dunia usaha, dan dunia industri.</p>
+              </div>
+              <div class="py-4">
+                <span class="font-bold text-[#164B3A]">05. Kesiapan Dunia Kerja</span>
+                <p class="text-sm text-gray-600 mt-1">Menyiapkan siswa yang cerdas, kompetitif untuk siap memasuki dunia kerja serta mengembangkan sikap mandiri dan profesional.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       `,
       metaTitle: 'Visi dan Misi SMKN 1 Pakuan Ratu',
-      metaDesc: 'Visi dan Misi resmi SMKN 1 Pakuan Ratu dalam memajukan kompetensi dan karakter peserta didik vokasi.',
+      metaDesc: 'Visi dan Misi resmi SMK Negeri 1 Pakuan Ratu dalam mewujudkan lulusan yang profesional, kompetitif, dan berkarakter mulia.',
     },
     {
       title: 'Sambutan Kepala Sekolah',
       slug: 'sambutan-kepala-sekolah',
       content: `
         <div class="flex flex-col md:flex-row gap-6 items-start mb-6 p-4 rounded-2xl bg-forest-50/60 border border-forest-100">
-          <img src="/images/kepsek.jpg" alt="Drs. H. Mulyono, M.Pd. - Kepala Sekolah" class="w-44 h-56 rounded-xl object-cover shadow-sm flex-shrink-0" />
+          <img src="/images/kepsek.jpg" alt="Deni Anggara, S.T. - Kepala Sekolah SMKN 1 Pakuan Ratu" class="w-44 h-56 rounded-xl object-cover shadow-sm flex-shrink-0" />
           <div class="space-y-1">
-            <h3 class="text-lg font-bold text-gray-900">Drs. H. Mulyono, M.Pd.</h3>
-            <p class="text-xs font-semibold text-emerald-800">Kepala Sekolah SMKN 1 Pakuan Ratu</p>
-            <p class="text-xs text-gray-600 italic pt-2">"Pendidikan vokasi adalah jembatan emas yang menghubungkan bakat anak negeri dengan kemajuan peradaban dan kemandirian bangsa."</p>
+            <h3 class="text-lg font-bold text-gray-900">Deni Anggara, S.T.</h3>
+            <p class="text-xs font-semibold text-emerald-800">Kepala SMK Negeri 1 Pakuan Ratu</p>
+            <p class="text-xs text-gray-600 italic pt-2">"BERAKHLAK! CERDAS! KOMPETITIF! Menempa Karakter, Mengasah Kompetensi, Membangun Generasi Masa Depan."</p>
           </div>
         </div>
-        <p><em>Assalamu’alaikum Warahmatullahi Wabarakatuh, Salam Sejahtera untuk Kita Semua.</em></p>
-        <p>Puji syukur kita panjatkan ke hadirat Tuhan Yang Maha Esa atas karunia dan rahmat-Nya. Selamat datang di portal digital resmi SMKN 1 Pakuan Ratu.</p>
-        <p>Dunia pendidikan saat ini bergerak sangat dinamis seiring percepatan transformasi teknologi dan kebutuhan industri global. Di SMKN 1 Pakuan Ratu, kami memegang teguh filosofi <strong>"Berakar pada Potensi, Tumbuh Menuju Masa Depan"</strong>. Kami meyakini bahwa setiap anak memiliki bakat unik yang jika diasah melalui kejuruan yang tepat akan melahirkan karya luar biasa.</p>
-        <p>Kami mengajak seluruh orang tua, calon siswa, alumni, dan mitra industri untuk bersama-sama bergandeng tangan memajukan pendidikan vokasi demi masa depan generasi penerus bangsa yang bermartabat.</p>
+        <p><em>Assalamu’alaikum Warahmatullahi Wabarakatuh, Salam sejahtera bagi kita semua.</em></p>
+        <p>Pendidikan adalah medan perjuangan. Sekolah adalah tempat menempa masa depan, dan setiap peserta didik adalah generasi penerus yang kelak akan menentukan arah bangsa.</p>
+        <p>Di tengah derasnya perubahan zaman, kemajuan teknologi, dan persaingan global, SMK Negeri 1 Pakuan Ratu hadir dengan tekad untuk terus bergerak maju, berinovasi, dan melahirkan generasi muda yang tidak hanya siap bekerja, tetapi juga siap berkarya, berwirausaha, serta menjadi bagian dari pembangunan bangsa.</p>
+        <p>Kami meyakini bahwa masa depan tidak diberikan begitu saja, melainkan harus diperjuangkan dengan ilmu pengetahuan, keterampilan, kedisiplinan, karakter, dan kerja keras. Di sinilah kami membangun fondasi itu. Di sinilah karakter ditempa, kompetensi diasah, kreativitas dikembangkan, dan keberanian untuk bermimpi ditumbuhkan.</p>
+        <p>Melalui semangat <strong>BERAKHLAK, CERDAS, KOMPETITIF</strong>, kami berkomitmen menjadikan SMK Negeri 1 Pakuan Ratu sebagai lembaga pendidikan yang mampu melahirkan generasi berintegritas, unggul dalam kompetensi, tangguh menghadapi tantangan, serta siap mengambil peran dalam dunia kerja dan kehidupan bermasyarakat.</p>
+        <p>Kami tidak ingin sekadar meluluskan peserta didik. Kami ingin melahirkan pribadi-pribadi yang memiliki karakter kuat, keterampilan nyata, mental juara, dan daya saing tinggi.</p>
+        <p>Perjalanan menuju pendidikan yang berkualitas bukanlah perjalanan yang mudah. Namun, dengan kebersamaan, dedikasi, disiplin, dan semangat pantang menyerah dari seluruh warga sekolah, kami percaya setiap tantangan dapat menjadi peluang untuk tumbuh dan setiap keterbatasan dapat menjadi alasan untuk berinovasi.</p>
+        <p>Website ini kami hadirkan sebagai jendela informasi, ruang publikasi prestasi, sekaligus bukti perjalanan dan perkembangan SMK Negeri 1 Pakuan Ratu dalam menjawab tantangan pendidikan masa kini.</p>
+        <p>Kepada seluruh peserta didik, teruslah bermimpi, berani mencoba, jangan takut gagal, dan jangan pernah berhenti belajar. Ingatlah, masa depan bukan milik mereka yang hanya menunggu kesempatan, melainkan milik mereka yang mempersiapkan diri dan berani memperjuangkannya.</p>
+        <p>Kita mungkin tidak dapat menentukan dari mana perjalanan dimulai, tetapi kita dapat menentukan sejauh mana langkah akan membawa kita.</p>
+        <p>Mari melangkah bersama, bergerak dengan semangat, berkarya dengan integritas, dan berjuang untuk prestasi.</p>
+        <div class="mt-8 pt-4 border-t border-forest-100">
+          <p class="font-bold text-forest-900 mb-0">SMK NEGERI 1 PAKUAN RATU</p>
+          <p class="font-semibold text-emerald-800 text-sm">BERAKHLAK! CERDAS! KOMPETITIF!</p>
+          <p class="text-xs text-gray-500 italic mb-4">Menempa Karakter, Mengasah Kompetensi, Membangun Generasi Masa Depan.</p>
+          <p class="text-xs text-gray-700">Kepala SMK Negeri 1 Pakuan Ratu,</p>
+          <p class="font-bold text-forest-900 text-base mt-2">DENI ANGGARA, S.T.</p>
+        </div>
         <p><em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
       `,
-      metaTitle: 'Sambutan Kepala SMKN 1 Pakuan Ratu',
-      metaDesc: 'Sambutan hangat Kepala Sekolah SMKN 1 Pakuan Ratu kepada seluruh sivitas akademika, mitra, dan masyarakat umum.',
+      metaTitle: 'Sambutan Kepala SMKN 1 Pakuan Ratu - Deni Anggara, S.T.',
+      metaDesc: 'Sambutan resmi Kepala SMK Negeri 1 Pakuan Ratu Deni Anggara, S.T. kepada seluruh peserta didik, mitra industri, dan masyarakat.',
     },
     {
       title: 'Struktur Organisasi Sekolah',
@@ -495,13 +538,16 @@ async function main() {
     {
       sectionKey: 'hero',
       title: 'Berakar Kuat, Tumbuh Hebat',
-      subtitle: 'Pusat Keunggulan Pendidikan Vokasi Kabupaten Way Kanan membina generasi muda yang terampil, berkarakter mulia, dan siap berkarya nyata di dunia industri modern.',
+      subtitle: 'Pusat Keunggulan Pendidikan Vokasi SMKN 1 Pakuan Ratu membina generasi muda yang terampil, berkarakter mulia, dan siap berkarya nyata di dunia industri modern.',
       content: JSON.stringify({
+        imageUrl: '/images/hero_school.jpg',
+        imageOpacity: 0.35,
+        badgeText: 'Pusat Keunggulan Pendidikan Vokasi SMKN 1 Pakuan Ratu',
+        statsTag: 'Pusat Keunggulan Pendidikan Vokasi SMKN 1 Pakuan Ratu',
         primaryCtaText: 'Jelajahi Sekolah',
         primaryCtaLink: '#identitas-sekolah',
         secondaryCtaText: '5 Program Keahlian',
         secondaryCtaLink: '/program-keahlian',
-        statsTag: 'Pusat Keunggulan Pendidikan Vokasi Kabupaten Way Kanan',
       }),
       isVisible: true,
       orderIndex: 1,
@@ -532,10 +578,10 @@ async function main() {
   // 11. Teachers & Staff Seed
   const teachersData = [
     {
-      name: 'Drs. H. Mulyono, M.Pd.',
-      nip: '19680512 199403 1 004',
+      name: 'Deni Anggara, S.T.',
+      nip: '-',
       position: 'Kepala Sekolah',
-      subject: 'Manajemen Pendidikan Vokasi',
+      subject: 'Manajemen Pendidikan Vokasi & Kepala Sekolah',
       photoUrl: '/images/kepsek.jpg',
       isStaff: false,
     },
@@ -582,7 +628,7 @@ async function main() {
   ];
 
   for (const t of teachersData) {
-    const existing = await prisma.teacher.findFirst({ where: { name: t.name } });
+    const existing = await prisma.teacher.findFirst({ where: { position: t.position } });
     if (existing) {
       await prisma.teacher.update({ where: { id: existing.id }, data: t });
     } else {
@@ -593,44 +639,58 @@ async function main() {
   // 12. Facilities Seed
   const facilitiesData = [
     {
-      name: 'Smart Greenhouse Hortikultura Vokasi',
+      name: 'Smart Greenhouse & Lahan Praktik Hortikultura (ATPH)',
       category: 'Lab & Bengkel',
-      description: 'Greenhouse modern dengan sistem kontrol nutrisi hidroponik otomatis untuk praktik budidaya tanaman hortikultura bernilai tinggi.',
+      description: 'Lahan budidaya tanaman hortikultura modern dengan instalasi irigasi dan bedengan mulsa berstandar agribisnis.',
       location: 'Area Lahan Praktik Pertanian',
       imageUrl: '/images/pertanian.jpg',
     },
     {
       name: 'Kandang Praktik Peternakan Terpadu',
       category: 'Lab & Bengkel',
-      description: 'Fasilitas pemeliharaan ternak ruminansia dan unggas model closed house serta unit pengolahan pakan ternak mandiri.',
+      description: 'Fasilitas pemeliharaan ternak unggas modern, kandang ruminansia, dan unit formulasi pakan ternak berkualitas.',
       location: 'Kompleks Teaching Factory Peternakan',
       imageUrl: '/images/peternakan.jpg',
     },
     {
-      name: 'Studio Multimedia & Desain DKV',
+      name: 'Studio Desain Komunikasi Visual (DKV)',
       category: 'Lab & Bengkel',
-      description: 'Studio berpendingin udara yang dilengkapi komputer spek tinggi, drawing tablet, kamera sinematografi, dan lighting studio.',
+      description: 'Studio fotografi dan desain grafis yang dilengkapi lighting profesional, backdrop studio, dan perlengkapan produksi visual.',
       location: 'Gedung Vokasi Lantai 2',
       imageUrl: '/images/dkv.jpg',
     },
     {
-      name: 'Bengkel Resmi Sepeda Motor (TBSM)',
+      name: 'Bengkel Servis Sepeda Motor (TBSM)',
       category: 'Lab & Bengkel',
-      description: 'Bengkel standar APM dengan bike lift hidrolik, diagnostic tools EFI, dan special service tools lengkap.',
+      description: 'Bengkel standar industri dengan kompresor udara, bike lift, peralatan servis berkala, dan area overhaul mesin motor.',
       location: 'Gedung Bengkel Otomotif',
       imageUrl: '/images/tbsm.jpg',
     },
     {
-      name: 'Laboratorium Komputer Akuntansi & Bank Mini',
+      name: 'Bengkel Fabrikasi Las & Rekayasa Logam',
+      category: 'Lab & Bengkel',
+      description: 'Unit pengelasan listrik dan fabrikasi rangka besi untuk melatih kompetensi mekanik presisi siswa.',
+      location: 'Gedung Bengkel Sisi Timur',
+      imageUrl: '/images/bengkel_las.jpg',
+    },
+    {
+      name: 'Laboratorium Komputer Akuntansi Terpadu',
       category: 'Ruang Belajar',
-      description: 'Laboratorium komputer terkoneksi software akuntansi industri dan unit simulasi transaksi perbankan sekolah.',
+      description: 'Laboratorium komputer berpendingin udara terkoneksi aplikasi akuntansi keuangan, administrasi perkantoran, dan bisnis digital.',
       location: 'Gedung Teori Lantai 1',
       imageUrl: '/images/akuntansi.jpg',
     },
     {
-      name: 'Gedung Kampus Utama & Lapangan Upacara',
+      name: 'Gerbang Utama & Kawasan Depan SMKN 1 Pakuan Ratu',
       category: 'Penunjang',
-      description: 'Gedung representatif bernuansa hijau dengan halaman upacara luas, tiang bendera, dan taman asri berwawasan lingkungan.',
+      description: 'Gerbang selamat datang berarsitektur megah bernuansa oranye khas Lampung sebagai landmark sekolah.',
+      location: 'Akses Masuk Depan Sekolah',
+      imageUrl: '/images/gerbang_sekolah.jpg',
+    },
+    {
+      name: 'Gedung Sekolah Utama & Lapangan Upacara',
+      category: 'Penunjang',
+      description: 'Gedung representatif dengan pepohonan rindang dan halaman terbuka luas untuk upacara, olahraga, serta apel pagi.',
       location: 'Plaza Utama SMKN 1 Pakuan Ratu',
       imageUrl: '/images/campus.jpg',
     },
@@ -645,9 +705,85 @@ async function main() {
     }
   }
 
+  // 12b. Galleries Seed (Kegiatan Siswa & Ekstrakurikuler)
+  const galleriesData = [
+    {
+      title: 'Pasukan Pengibar Bendera (Paskibra) SMKN 1 Pakuan Ratu',
+      slug: 'paskibra-smkn-1-pakuan-ratu',
+      category: 'Kegiatan',
+      coverUrl: '/images/paskibra.jpg',
+      description: 'Latihan baris-berbaris dan pelaksanaan tugas pengibaran bendera merah putih oleh tim Paskibra sekolah yang berdisiplin tinggi.',
+    },
+    {
+      title: 'Pelatihan Kejuruan Bahasa Jepang Siswa Vokasi',
+      slug: 'pelatihan-kejuruan-bahasa-jepang',
+      category: 'Praktik',
+      coverUrl: '/images/bahasa_jepang.jpg',
+      description: 'Program akselerasi kompetensi bahasa dan etos kerja Jepang untuk mempersiapkan siswa menuju kesempatan kerja dan magang internasional.',
+    },
+    {
+      title: 'Praktik Servis Bengkel Sepeda Motor TBSM',
+      slug: 'praktik-bengkel-sepeda-motor-tbsm',
+      category: 'Praktik',
+      coverUrl: '/images/tbsm.jpg',
+      description: 'Siswa jurusan TBSM melakukan perawatan berkala, tune-up injeksi, dan perbaikan kelistrikan motor bersama instruktur.',
+    },
+    {
+      title: 'Pembelajaran Lapangan Agribisnis Tanaman (Pertanian)',
+      slug: 'pembelajaran-agribisnis-tanaman-pertanian',
+      category: 'Praktik',
+      coverUrl: '/images/pertanian.jpg',
+      description: 'Siswa jurusan ATPH terjun langsung membudidayakan tanaman pangan dan hortikultura di bedengan lahan praktik sekolah.',
+    },
+    {
+      title: 'Palang Merah Remaja (PMR) Vokasi Siaga Kemanusiaan',
+      slug: 'pmr-vokasi-siaga-kemanusiaan',
+      category: 'Kegiatan',
+      coverUrl: '/images/pmr.jpg',
+      description: 'Latihan pertolongan pertama, kesiapsiagaan darurat medis, dan bakti kesehatan bersama ekstrakurikuler PMR.',
+    },
+    {
+      title: 'Sanggar Seni Tari Tradisional Siswa',
+      slug: 'sanggar-seni-tari-tradisional',
+      category: 'Kegiatan',
+      coverUrl: '/images/tari.jpg',
+      description: 'Pelestarian ragam budaya tari daerah Lampung dan nusantara oleh sanggar seni tari SMKN 1 Pakuan Ratu.',
+    },
+    {
+      title: 'Laboratorium Komputer Akuntansi & Perbankan',
+      slug: 'lab-komputer-akuntansi-perbankan',
+      category: 'Praktik',
+      coverUrl: '/images/akuntansi.jpg',
+      description: 'Siswa Akuntansi mengoperasikan pembukuan berbasis sistem komputer, analisis data keuangan, dan perbankan digital.',
+    },
+    {
+      title: 'Kreativitas Studio Desain Komunikasi Visual (DKV)',
+      slug: 'kreativitas-studio-dkv',
+      category: 'Praktik',
+      coverUrl: '/images/dkv.jpg',
+      description: 'Eksplorasi fotografi studio, pencahayaan, konsep editorial, dan produksi visual kreatif karya siswa DKV.',
+    },
+    {
+      title: 'Praktik Manajemen Pemeliharaan Unggas Peternakan',
+      slug: 'praktik-pemeliharaan-unggas-peternakan',
+      category: 'Praktik',
+      coverUrl: '/images/peternakan.jpg',
+      description: 'Siswa Agribisnis Ternak melakukan monitoring kesehatan dan pemeliharaan bibit ternak di kandang edukasi.',
+    },
+  ];
+
+  for (const g of galleriesData) {
+    await prisma.gallery.upsert({
+      where: { slug: g.slug },
+      update: g,
+      create: g,
+    });
+  }
+
   // 11. General Settings
   const settings = [
     { key: 'school_name', value: 'SMK Negeri 1 Pakuan Ratu', type: 'string', group: 'general' },
+    { key: 'school_logo', value: '/images/logo/logo-sekolah.png', type: 'string', group: 'general' },
     { key: 'school_tagline', value: 'Berakar pada Potensi, Tumbuh Menuju Masa Depan', type: 'string', group: 'general' },
     { key: 'school_address', value: 'Jl. Raya Pakuan Ratu, Kec. Pakuan Ratu, Kab. Way Kanan, Lampung 34762', type: 'string', group: 'contact' },
     { key: 'school_phone', value: '(0723) 567890', type: 'string', group: 'contact' },

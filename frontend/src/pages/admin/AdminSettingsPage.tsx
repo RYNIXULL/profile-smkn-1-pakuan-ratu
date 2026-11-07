@@ -3,11 +3,13 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { Save, Settings, Loader2 } from 'lucide-react';
 import { toast } from '../../stores/toastStore';
+import { ImageUploadInput } from '../../components/ui/ImageUploadInput';
 
 export const AdminSettingsPage: React.FC = () => {
   const queryClient = useQueryClient();
 
   const [schoolName, setSchoolName] = useState('');
+  const [schoolLogo, setSchoolLogo] = useState('/images/logo/logo-sekolah.png');
   const [schoolTagline, setSchoolTagline] = useState('');
   const [schoolAddress, setSchoolAddress] = useState('');
   const [schoolPhone, setSchoolPhone] = useState('');
@@ -26,6 +28,7 @@ export const AdminSettingsPage: React.FC = () => {
     if (settingsList) {
       const getVal = (k: string) => settingsList.find((s) => s.key === k)?.value || '';
       setSchoolName(getVal('school_name'));
+      setSchoolLogo(getVal('school_logo') || '/images/logo/logo-sekolah.png');
       setSchoolTagline(getVal('school_tagline'));
       setSchoolAddress(getVal('school_address'));
       setSchoolPhone(getVal('school_phone'));
@@ -54,6 +57,7 @@ export const AdminSettingsPage: React.FC = () => {
     saveMutation.mutate({
       settings: [
         { key: 'school_name', value: schoolName },
+        { key: 'school_logo', value: schoolLogo },
         { key: 'school_tagline', value: schoolTagline },
         { key: 'school_address', value: schoolAddress },
         { key: 'school_phone', value: schoolPhone },
@@ -123,7 +127,7 @@ export const AdminSettingsPage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">Alamat Kampus Lengkap</label>
+          <label className="block text-xs font-semibold text-gray-700 mb-1">Alamat Sekolah Lengkap</label>
           <textarea
             rows={2}
             value={schoolAddress}

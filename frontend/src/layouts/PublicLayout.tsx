@@ -9,9 +9,9 @@ import { PwaInstallPrompt } from '../components/ui/PwaInstallPrompt';
 
 export const PublicLayout: React.FC = () => {
   return (
-    <div className="flex flex-col min-h-screen bg-cream-50 text-gray-800">
+    <div className="flex flex-col min-h-screen bg-[#F8FAF8] text-gray-800">
       <Navbar />
-      <main className="flex-grow pt-20">
+      <main className="flex-grow">
         <Outlet />
       </main>
       <Footer />

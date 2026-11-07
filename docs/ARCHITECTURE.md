@@ -13,7 +13,7 @@ Platform ini dibangun dengan berpedoman pada prinsip-prinsip rekayasa perangkat 
 1. **Clean Architecture & Separation of Concerns**: Pemisahan tegas antara antarmuka pengguna (*presentation layer*), pengarah permintaan (*routing*), validasi data (*validation layer*), logika bisnis (*service layer*), dan akses data (*data persistence layer*).
 2. **Type-Safety End-to-End**: Seluruh struktur DTO, model data, skema validasi Zod, dan antarmuka komponen menggunakan TypeScript secara ketat (*strict mode*).
 3. **Secure by Default**: Penerapan prinsip *defense-in-depth*, pembatasan laju (*rate limiting*), sanitasi input HTML untuk mencegah *Stored XSS*, enkripsi sesi berbasis *httpOnly cookie*, dan perlindungan kata sandi dengan Argon2id.
-4. **Editorial & Modern Aesthetics**: Desain visual *Glassmorphism / Frosted Glass*, tipografi editorial (*Playfair Display & Plus Jakarta Sans*), dan peniadaan total terhadap `alert()` native JavaScript demi pengalaman pengguna yang mulus dan elegan.
+4. **Editorial & Modern Aesthetics**: Desain visual *Glassmorphism / Frosted Glass*, tipografi editorial dua font terpadu (*DM Serif Display & Plus Jakarta Sans*), dan peniadaan total terhadap `alert()` native JavaScript demi pengalaman pengguna yang mulus dan elegan.
 
 ---
 

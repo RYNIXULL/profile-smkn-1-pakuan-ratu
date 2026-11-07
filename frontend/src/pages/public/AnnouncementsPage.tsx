@@ -17,7 +17,7 @@ export const AnnouncementsPage: React.FC = () => {
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
         <span className="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider inline-block">
-          Warta Kampus
+          Warta Sekolah
         </span>
         <h1 className="editorial-title text-3xl sm:text-5xl font-bold text-forest-900">
           Pengumuman Resmi

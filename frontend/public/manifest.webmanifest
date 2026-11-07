@@ -30,9 +30,9 @@
       "purpose": "maskable"
     },
     {
-      "src": "/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/icons/logo.png",
+      "sizes": "200x252",
+      "type": "image/png",
       "purpose": "any"
     }
   ],

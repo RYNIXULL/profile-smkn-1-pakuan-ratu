@@ -17,9 +17,13 @@ export default {
           600: '#357161',
           700: '#2a5b4f',
           800: '#1e3a2f', // Core Brand Forest
-          900: '#142820', // Deep Forest
+          850: '#164B3A', // Institutional Deep Green (#164B3A)
+          900: '#164B3A', // Deep Forest / Institutional Primary
           950: '#0b1612',
         },
+        deepGreen: '#164B3A',
+        softGreen: '#DCECE3',
+        offWhite: '#F8FAF8',
         cream: {
           50: '#fdfcf9',
           100: '#fbf9f4', // Core Brand Cream
@@ -42,6 +46,7 @@ export default {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+        mono: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       backdropBlur: {
         xs: '2px',

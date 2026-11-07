@@ -311,7 +311,7 @@ export const AdminPpdbPage: React.FC = () => {
                           <div className="font-semibold text-emerald-800">{a.programChoice1}</div>
                           <div className="text-[11px] text-gray-400">Cadangan: {a.programChoice2}</div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap font-mono text-gray-600">{a.phone}</td>
+                        <td className="px-6 py-4 whitespace-nowrap font-sans tabular-nums text-gray-600">{a.phone}</td>
                         <td className="px-6 py-4 text-gray-500 max-w-xs truncate">{a.questions}</td>
                         <td className="px-6 py-4 whitespace-nowrap text-right">
                           <a

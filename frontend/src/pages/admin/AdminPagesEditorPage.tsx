@@ -128,7 +128,7 @@ export const AdminPagesEditorPage: React.FC = () => {
             rows={14}
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-forest-700 font-mono leading-relaxed"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-forest-700 font-sans leading-relaxed"
           />
         </div>
       </form>

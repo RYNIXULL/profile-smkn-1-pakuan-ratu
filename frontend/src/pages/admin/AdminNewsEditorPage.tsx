@@ -204,7 +204,7 @@ export const AdminNewsEditorPage: React.FC = () => {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="<p>Tuliskan isi berita lengkap di sini...</p><h2>Sub Judul</h2><p>Penjelasan detail kegiatan...</p>"
-                className="w-full px-4 py-3 rounded-b-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-forest-700 font-mono leading-relaxed"
+                className="w-full px-4 py-3 rounded-b-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-forest-700 font-sans leading-relaxed"
               />
               <p className="text-[11px] text-gray-400 mt-1">
                 Format HTML akan otomatis disanitasi di sisi server demi keamanan aplikasi.

@@ -53,8 +53,12 @@ export const AdminLoginPage: React.FC = () => {
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
         <div className="text-center space-y-3">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-forest-900 text-white flex items-center justify-center font-bold text-2xl font-serif shadow-lg">
-            1
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg border border-slate-200">
+            <img
+              src="/images/logo/logo-sekolah.png"
+              alt="Logo SMKN 1 Pakuan Ratu"
+              className="w-full h-full object-contain"
+            />
           </div>
           <h2 className="editorial-title text-2xl sm:text-3xl font-bold text-gray-900">
             Login CMS Pengelola

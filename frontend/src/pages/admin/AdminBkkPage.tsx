@@ -442,7 +442,7 @@ export const AdminBkkPage: React.FC = () => {
                             {t.institutionName} ({t.jobTitleOrField})
                           </div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap font-mono text-gray-600">{t.phone}</td>
+                        <td className="px-6 py-4 whitespace-nowrap font-sans tabular-nums text-gray-600">{t.phone}</td>
                         <td className="px-6 py-4 whitespace-nowrap text-right">
                           <a
                             href={waLink}

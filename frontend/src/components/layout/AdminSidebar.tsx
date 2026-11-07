@@ -85,8 +85,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ mobileOpen, setMobil
         {/* Logo & Branding */}
         <div className="p-5 border-b border-forest-800/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-cream-100 text-forest-900 flex items-center justify-center font-bold text-base font-serif shadow-sm">
-              1
+            <div className="w-9 h-9 rounded-xl bg-white/10 p-1 flex items-center justify-center flex-shrink-0 shadow-sm">
+              <img
+                src="/images/logo/logo-sekolah.png"
+                alt="Logo SMKN 1 Pakuan Ratu"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <h2 className="text-sm font-extrabold text-white tracking-tight leading-tight">

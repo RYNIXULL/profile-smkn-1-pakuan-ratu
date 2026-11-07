@@ -46,11 +46,23 @@ Thumbs.db
 .vscode/
 .idea/
 ~$*
-
+*.tmp
+*.bak
 
 # Testing
 coverage/
 
 # Uploaded media (local dev uploads)
+foto foto/
+screenshots/
+screenshots*.zip
+*.zip
 backend/uploads/*
 !backend/uploads/.gitkeep
+frontend/public/uploads/
+
+# Local Automation & Proposal Scripts & Documents
+scripts/
+*.docx
+generate_proposal_docx.py
+PROPOSAL_*

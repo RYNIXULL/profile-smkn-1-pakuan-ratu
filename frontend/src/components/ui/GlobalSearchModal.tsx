@@ -34,7 +34,7 @@ const QUICK_DIRECTORIES = [
   { label: 'Agenda & Kegiatan', url: '/agenda', category: 'Akademik', icon: Calendar },
   { label: 'Direktori Guru & Tenaga Pendidik', url: '/guru', category: 'SDM', icon: Users },
   { label: 'Program Keahlian Vokasi', url: '/program-keahlian', category: 'Jurusan', icon: Compass },
-  { label: 'Sarana & Fasilitas Kampus', url: '/fasilitas', category: 'Fasilitas', icon: Building2 },
+  { label: 'Sarana & Fasilitas Sekolah', url: '/fasilitas', category: 'Fasilitas', icon: Building2 },
   { label: 'BKK & Mitra Industri', url: '/bkk', category: 'Karier', icon: ArrowRight },
   { label: 'Pusat Unduhan Dokumen', url: '/unduhan', category: 'Dokumen', icon: Bell },
 ];
@@ -230,7 +230,7 @@ export const GlobalSearchModal: React.FC = () => {
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-gray-500 bg-gray-100 border border-gray-200 rounded-md">
+          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-sans font-semibold text-gray-500 bg-gray-100 border border-gray-200 rounded-md">
             ESC
           </kbd>
         </div>
@@ -361,12 +361,12 @@ export const GlobalSearchModal: React.FC = () => {
         <div className="px-4 py-2.5 bg-gray-50/90 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded text-[10px] font-mono">↑</kbd>
-              <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded text-[10px] font-mono">↓</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded text-[10px] font-sans font-semibold">↑</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded text-[10px] font-sans font-semibold">↓</kbd>
               <span>Navigasi</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded text-[10px] font-mono">↵</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white border border-gray-200 rounded text-[10px] font-sans font-semibold">↵</kbd>
               <span>Pilih</span>
             </span>
           </div>

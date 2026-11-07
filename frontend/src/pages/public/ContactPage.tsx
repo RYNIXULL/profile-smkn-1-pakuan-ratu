@@ -87,7 +87,7 @@ export const ContactPage: React.FC = () => {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900">Alamat Kampus:</p>
+                  <p className="font-bold text-gray-900">Alamat Sekolah:</p>
                   <p className="text-gray-600 leading-relaxed mt-0.5">
                     Jl. Raya Pakuan Ratu, Kec. Pakuan Ratu, Kab. Way Kanan, Lampung 34762
                   </p>
@@ -282,11 +282,11 @@ export const ContactPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. PETA LOKASI KAMPUS (Google Maps) */}
+      {/* 3. PETA LOKASI SEKOLAH (Google Maps) */}
       <div className="glass-card p-6 sm:p-8 rounded-3xl border border-forest-100 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-bold text-gray-900 font-serif">Peta Lokasi Kampus</h3>
+            <h3 className="text-lg font-bold text-gray-900 font-serif">Peta Lokasi Sekolah</h3>
             <p className="text-xs text-gray-500 mt-0.5">
               Jl. Raya Pakuan Ratu, Kec. Pakuan Ratu, Kab. Way Kanan, Lampung 34762
             </p>

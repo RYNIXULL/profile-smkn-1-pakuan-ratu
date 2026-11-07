@@ -4,54 +4,47 @@ import {
   Menu,
   X,
   ChevronDown,
-  Sprout,
-  Beef,
-  TrendingUp,
-  Palette,
-  Wrench,
-  Phone,
-  Award,
-  Calendar,
-  Image as ImageIcon,
-  Building2,
-  Users,
   Search,
-  Newspaper,
-  Megaphone,
-  Briefcase,
-  Download,
-  GraduationCap,
-  Target,
   History,
-  Network,
+  Target,
+  GraduationCap,
+  Users,
+  Briefcase,
+  Phone,
+  Newspaper,
+  Calendar,
+  Award,
   ArrowRight,
   ShieldCheck,
-  Compass,
+  Download,
 } from 'lucide-react';
 
-type ActiveDropdown = 'profil' | 'program' | 'warta' | 'layanan' | null;
+type ActiveDropdown = 'profil' | 'program' | 'kabar' | 'layanan' | null;
 
 export const Navbar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<ActiveDropdown>(null);
   const [mobileExpandedSection, setMobileExpandedSection] = useState<string | null>('profil');
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const location = useLocation();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Close all menus on route change
+  // Close menus on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setActiveDropdown(null);
   }, [location.pathname]);
+
+  // Handle ESC key to close any open dropdowns or mobile menu
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveDropdown(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const handleMouseEnter = (menu: ActiveDropdown) => {
     if (timeoutRef.current) {
@@ -66,11 +59,17 @@ export const Navbar: React.FC = () => {
     }, 150);
   };
 
-  const toggleMobileSection = (section: string) => {
-    setMobileExpandedSection(prev => (prev === section ? null : section));
+  const toggleDropdown = (menu: ActiveDropdown) => {
+    setActiveDropdown((prev) => (prev === menu ? null : menu));
   };
 
-  // Route active state helpers
+  const toggleMobileSection = (section: string) => {
+    setMobileExpandedSection((prev) => (prev === section ? null : section));
+  };
+
+  // Route active state helpers (Single Consistent Soft Green `#DCECE3` Active State)
+  const isBerandaActive = location.pathname === '/';
+
   const isProfilActive =
     location.pathname.startsWith('/profil') ||
     location.pathname === '/guru' ||
@@ -78,888 +77,773 @@ export const Navbar: React.FC = () => {
 
   const isProgramActive = location.pathname.startsWith('/program-keahlian');
 
-  const isWartaActive =
+  const isKabarActive =
     location.pathname.startsWith('/berita') ||
     location.pathname.startsWith('/agenda') ||
-    location.pathname.startsWith('/pengumuman') ||
     location.pathname.startsWith('/prestasi') ||
+    location.pathname.startsWith('/pengumuman') ||
     location.pathname.startsWith('/galeri');
 
   const isLayananActive =
+    location.pathname.startsWith('/ppdb') ||
     location.pathname.startsWith('/bkk') ||
-    location.pathname.startsWith('/unduhan') ||
-    location.pathname.startsWith('/kontak');
+    location.pathname.startsWith('/kontak') ||
+    location.pathname.startsWith('/unduhan');
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/60 backdrop-blur-md border-b border-white/40 shadow-sm py-2.5'
-          : 'bg-white/40 backdrop-blur-md border-b border-white/40 shadow-sm py-3.5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 sm:gap-4">
-          {/* Brand Identity with Official Crest */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 flex-1 sm:flex-initial">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-forest-900/10 border border-white/60 p-1 flex items-center justify-center shadow-xs flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
-              <img
-                src="/icons/icon.svg"
-                alt="Logo SMKN 1 Pakuan Ratu"
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="text-[13px] sm:text-[15px] md:text-base font-extrabold text-forest-950 tracking-tight leading-none group-hover:text-forest-700 transition-colors truncate">
-                SMKN 1 PAKUAN RATU
-              </span>
-              <span className="text-[9px] sm:text-[10px] font-semibold text-forest-600 tracking-wider uppercase mt-0.5 truncate hidden sm:block">
-                Kabupaten Way Kanan • Lampung
-              </span>
-            </div>
+    <header className="sticky top-0 z-50 h-20 bg-white/90 backdrop-blur-md border-b border-gray-200/70 transition-colors">
+      <div className="max-w-[1180px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        {/* ========================================================================= */}
+        {/* 1. ANCHOR IDENTITAS SEKOLAH DI SISI KIRI (TETAP KONSISTEN) */}
+        {/* ========================================================================= */}
+        <Link
+          to="/"
+          className="flex items-center gap-3 group min-w-0 flex-shrink-0"
+          aria-label="Kembali ke Beranda SMKN 1 Pakuan Ratu"
+        >
+          <div className="w-10 h-10 rounded-xl bg-forest-50 border border-forest-100 p-1 flex items-center justify-center shadow-2xs group-hover:border-[#164B3A]/30 transition-colors flex-shrink-0">
+            <img
+              src="/images/logo/logo-sekolah.png"
+              alt="Logo Resmi SMKN 1 Pakuan Ratu"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="text-[14px] sm:text-[15px] font-bold text-[#164B3A] tracking-tight leading-tight group-hover:text-emerald-800 transition-colors truncate">
+              SMKN 1 PAKUAN RATU
+            </span>
+            <span className="text-[10px] font-medium text-gray-500 tracking-wider uppercase mt-0.5 truncate hidden sm:block">
+              Kabupaten Way Kanan • Lampung
+            </span>
+          </div>
+        </Link>
+
+        {/* ========================================================================= */}
+        {/* 2. KELOMPOK NAVIGASI VISUAL KONSISTEN (TENGAH / DESKTOP) */}
+        {/* ========================================================================= */}
+        <nav
+          className="hidden lg:flex items-center gap-1.5 text-xs font-medium text-gray-700"
+          aria-label="Navigasi Utama"
+        >
+          {/* Beranda */}
+          <Link
+            to="/"
+            className={`px-3 py-2 rounded-xl transition-colors ${
+              isBerandaActive
+                ? 'bg-[#DCECE3] text-[#164B3A] font-semibold'
+                : 'hover:text-[#164B3A] hover:bg-[#DCECE3]/40'
+            }`}
+          >
+            Beranda
           </Link>
 
-          {/* Desktop Navigation Menu (Organized into 5 Core Clusters) */}
-          <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-forest-900">
-            {/* 1. Beranda */}
-            <Link
-              to="/"
-              className={`px-3.5 py-2 rounded-xl transition-all ${
-                location.pathname === '/'
-                  ? 'text-forest-900 font-semibold bg-white/70 border border-white/60 shadow-2xs'
-                  : 'text-forest-800 hover:text-forest-950 hover:bg-white/50'
+          {/* Profil */}
+          <div
+            className="relative"
+            onMouseEnter={() => handleMouseEnter('profil')}
+            onMouseLeave={handleMouseLeave}
+          >
+            <button
+              type="button"
+              onClick={() => toggleDropdown('profil')}
+              aria-expanded={activeDropdown === 'profil'}
+              aria-haspopup="true"
+              aria-label="Menu Profil Sekolah"
+              className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors ${
+                isProfilActive || activeDropdown === 'profil'
+                  ? 'bg-[#DCECE3] text-[#164B3A] font-semibold'
+                  : 'hover:text-[#164B3A] hover:bg-[#DCECE3]/40'
               }`}
             >
-              Beranda
-            </Link>
-
-            {/* 2. Profil Sekolah Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('profil')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                className={`flex items-center gap-1 px-3.5 py-2 rounded-xl transition-all ${
-                  isProfilActive || activeDropdown === 'profil'
-                    ? 'text-forest-900 font-semibold bg-white/70 border border-white/60 shadow-2xs'
-                    : 'text-forest-800 hover:text-forest-950 hover:bg-white/50'
+              <span>Profil</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  activeDropdown === 'profil' ? 'rotate-180 text-[#164B3A]' : 'text-gray-400'
                 }`}
-              >
-                <span>Profil</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-forest-600 transition-transform duration-200 ${
-                    activeDropdown === 'profil' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {activeDropdown === 'profil' && (
-                <div className="absolute top-full left-0 w-80 pt-2 z-50 animate-fade-in">
-                  <div className="p-2.5 bg-white/95 backdrop-blur-xl border border-white/60 shadow-xl rounded-2xl">
-                    <div className="px-3 py-1.5 mb-1 border-b border-gray-100 flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-forest-700 tracking-wider uppercase">
-                        Profil & Kelembagaan
-                      </span>
-                      <Compass className="w-3.5 h-3.5 text-forest-500" />
-                    </div>
-                    <div className="space-y-0.5">
-                      <Link
-                        to="/profil/sambutan-kepala-sekolah"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-100 transition-colors">
-                          <GraduationCap className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Sambutan Kepala Sekolah
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Pesan & arahan pimpinan lembaga
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/profil/visi-misi"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-100 transition-colors">
-                          <Target className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Visi & Misi
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Arah komitmen & cita-cita pendidikan
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/profil/sejarah"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-100 transition-colors">
-                          <History className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Sejarah Sekolah
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Perjalanan berdirinya SMKN 1 Pakuan Ratu
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/profil/struktur-organisasi"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-100 transition-colors">
-                          <Network className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Struktur Organisasi
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Bagan tata kelola dewan pimpinan
-                          </div>
-                        </div>
-                      </Link>
-
-                      <div className="border-t border-gray-100 my-1" />
-
-                      <Link
-                        to="/guru"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0 group-hover:bg-teal-100 transition-colors">
-                          <Users className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Guru & Tenaga Pendidik
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Profil & kualifikasi dewan guru GTK
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/fasilitas"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center flex-shrink-0 group-hover:bg-indigo-100 transition-colors">
-                          <Building2 className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Sarana & Fasilitas
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Gedung, bengkel, laboratorium & lahan
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 3. Program Keahlian Dropdown (Mega Panel) */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('program')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                className={`flex items-center gap-1 px-3.5 py-2 rounded-xl transition-all ${
-                  isProgramActive || activeDropdown === 'program'
-                    ? 'text-forest-900 font-semibold bg-white/70 border border-white/60 shadow-2xs'
-                    : 'text-forest-800 hover:text-forest-950 hover:bg-white/50'
-                }`}
-              >
-                <span>Program Keahlian</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-forest-600 transition-transform duration-200 ${
-                    activeDropdown === 'program' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {activeDropdown === 'program' && (
-                <div className="absolute top-full left-0 w-[540px] pt-2 z-50 animate-fade-in">
-                  <div className="p-3 bg-white/95 backdrop-blur-xl border border-white/60 shadow-xl rounded-2xl">
-                    <div className="px-3 py-1.5 mb-2 border-b border-gray-100 flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-forest-700 tracking-wider uppercase">
-                        5 Jurusan Kejuruan Unggulan
-                      </span>
-                      <Link
-                        to="/program-keahlian"
-                        className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 group"
-                      >
-                        <span>Semua Jurusan</span>
-                        <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                      </Link>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <Link
-                        to="/program-keahlian/pertanian"
-                        className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/50 transition-all group"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-emerald-100/80 text-emerald-700 flex items-center justify-center flex-shrink-0">
-                          <Sprout className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-gray-800 group-hover:text-emerald-800">
-                            Pertanian (Agribisnis Tanaman)
-                          </div>
-                          <div className="text-[11px] text-gray-500 leading-snug mt-0.5">
-                            Kultivasi modern & agroteknologi unggul
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/program-keahlian/peternakan"
-                        className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/70 border border-transparent hover:border-amber-200/50 transition-all group"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-amber-100/80 text-amber-700 flex items-center justify-center flex-shrink-0">
-                          <Beef className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-gray-800 group-hover:text-amber-800">
-                            Peternakan (Agribisnis Ternak)
-                          </div>
-                          <div className="text-[11px] text-gray-500 leading-snug mt-0.5">
-                            Manajemen ternak & formulasi pakan
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/program-keahlian/akuntansi-bisnis-digital"
-                        className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/70 border border-transparent hover:border-blue-200/50 transition-all group"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-blue-100/80 text-blue-700 flex items-center justify-center flex-shrink-0">
-                          <TrendingUp className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-gray-800 group-hover:text-blue-800">
-                            Akuntansi & Bisnis Digital
-                          </div>
-                          <div className="text-[11px] text-gray-500 leading-snug mt-0.5">
-                            Finansial, perpajakan & platform digital
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/program-keahlian/dkv"
-                        className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-purple-50/70 border border-transparent hover:border-purple-200/50 transition-all group"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-purple-100/80 text-purple-700 flex items-center justify-center flex-shrink-0">
-                          <Palette className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-gray-800 group-hover:text-purple-800">
-                            Desain Komunikasi Visual
-                          </div>
-                          <div className="text-[11px] text-gray-500 leading-snug mt-0.5">
-                            Multimedia, grafis, animasi & video
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/program-keahlian/tbsm"
-                        className="col-span-2 flex items-start gap-3 p-2.5 rounded-xl hover:bg-rose-50/70 border border-transparent hover:border-rose-200/50 transition-all group"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-rose-100/80 text-rose-700 flex items-center justify-center flex-shrink-0">
-                          <Wrench className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-gray-800 group-hover:text-rose-800">
-                            Teknik Sepeda Motor (TBSM)
-                          </div>
-                          <div className="text-[11px] text-gray-500 leading-snug mt-0.5">
-                            Teknologi otomotif roda dua, mekanik injeksi, dan standar bengkel resmi
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 4. Kabar & Prestasi Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('warta')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                className={`flex items-center gap-1 px-3.5 py-2 rounded-xl transition-all ${
-                  isWartaActive || activeDropdown === 'warta'
-                    ? 'text-forest-900 font-semibold bg-white/70 border border-white/60 shadow-2xs'
-                    : 'text-forest-800 hover:text-forest-950 hover:bg-white/50'
-                }`}
-              >
-                <span>Kabar & Prestasi</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-forest-600 transition-transform duration-200 ${
-                    activeDropdown === 'warta' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {activeDropdown === 'warta' && (
-                <div className="absolute top-full left-0 w-80 pt-2 z-50 animate-fade-in">
-                  <div className="p-2.5 bg-white/95 backdrop-blur-xl border border-white/60 shadow-xl rounded-2xl">
-                    <div className="px-3 py-1.5 mb-1 border-b border-gray-100 flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-forest-700 tracking-wider uppercase">
-                        Publikasi & Dokumentasi
-                      </span>
-                      <Newspaper className="w-3.5 h-3.5 text-forest-500" />
-                    </div>
-                    <div className="space-y-0.5">
-                      <Link
-                        to="/berita"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-100 transition-colors">
-                          <Newspaper className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Berita & Warta
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Kabar liputan kegiatan terkini sekolah
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/agenda"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-100 transition-colors">
-                          <Calendar className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Agenda Kegiatan
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Kalender acara & jadwal kegiatan siswa
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/pengumuman"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-100 transition-colors">
-                          <Megaphone className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Pengumuman Resmi
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Surat edaran, jadwal libur & info dinas
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/prestasi"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-yellow-50 text-yellow-700 flex items-center justify-center flex-shrink-0 group-hover:bg-yellow-100 transition-colors">
-                          <Award className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Prestasi Siswa & Guru
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Capaian juara LKS, O2SN & kompetisi
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/galeri"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center flex-shrink-0 group-hover:bg-purple-100 transition-colors">
-                          <ImageIcon className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Galeri Dokumentasi
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Album foto kegiatan & sarana kampus
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 5. Layanan & Mitra Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('layanan')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                className={`flex items-center gap-1 px-3.5 py-2 rounded-xl transition-all ${
-                  isLayananActive || activeDropdown === 'layanan'
-                    ? 'text-forest-900 font-semibold bg-white/70 border border-white/60 shadow-2xs'
-                    : 'text-forest-800 hover:text-forest-950 hover:bg-white/50'
-                }`}
-              >
-                <span>Layanan & Mitra</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-forest-600 transition-transform duration-200 ${
-                    activeDropdown === 'layanan' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {activeDropdown === 'layanan' && (
-                <div className="absolute top-full right-0 w-80 pt-2 z-50 animate-fade-in">
-                  <div className="p-2.5 bg-white/95 backdrop-blur-xl border border-white/60 shadow-xl rounded-2xl">
-                    <div className="px-3 py-1.5 mb-1 border-b border-gray-100 flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-forest-700 tracking-wider uppercase">
-                        Kemitraan & Layanan Publik
-                      </span>
-                      <Briefcase className="w-3.5 h-3.5 text-forest-500" />
-                    </div>
-                    <div className="space-y-0.5">
-                      <Link
-                        to="/bkk"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-100 transition-colors">
-                          <Briefcase className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Bursa Kerja Khusus (BKK)
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Mitra industri DU/DI & penyaluran kerja
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/unduhan"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0 group-hover:bg-teal-100 transition-colors">
-                          <Download className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Pusat Unduhan Dokumen
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Arsip dokumen, silabus & formulir resmi
-                          </div>
-                        </div>
-                      </Link>
-
-                      <Link
-                        to="/kontak"
-                        className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-forest-50/80 transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center flex-shrink-0 group-hover:bg-sky-100 transition-colors">
-                          <Phone className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-gray-800 group-hover:text-forest-900">
-                            Kontak & Lokasi Kampus
-                          </div>
-                          <div className="text-[11px] text-gray-500">
-                            Hotline sekolah, alamat & layanan aduan
-                          </div>
-                        </div>
-                      </Link>
-
-                      <div className="border-t border-gray-100 my-1.5 pt-1.5 px-2">
-                        <Link
-                          to="/ppdb"
-                          className="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-forest-800 text-white text-xs font-bold shadow-xs hover:shadow-md transition-all group"
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping" />
-                            <span>Pendaftaran PPDB 2026</span>
-                          </div>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </nav>
-
-          {/* Desktop Right Action Area: Search & PPDB CTA */}
-          <div className="hidden lg:flex items-center gap-2.5">
-            {/* Global Search Command Palette Button */}
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/60 hover:bg-white text-forest-900 text-xs font-semibold border border-forest-100/80 shadow-2xs hover:shadow-xs transition-all group"
-              title="Pencarian Terpadu (Ctrl+K)"
-            >
-              <Search className="w-3.5 h-3.5 text-forest-700 group-hover:text-forest-900 transition-colors" />
-              <span className="text-forest-800 group-hover:text-forest-950 font-medium">Cari</span>
-              <kbd className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-forest-700 bg-forest-50 border border-forest-200/60 rounded">
-                Ctrl K
-              </kbd>
+              />
             </button>
 
-            {/* PPDB 2026 CTA Pill */}
-            <Link
-              to="/ppdb"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-forest-800 hover:from-emerald-500 hover:to-forest-700 text-white text-xs font-bold shadow-sm hover:shadow-md transition-all border border-emerald-400/30 group"
+            <div
+              className={`absolute top-full left-0 w-72 pt-2 z-50 transition-all duration-200 ease-out transform ${
+                activeDropdown === 'profil'
+                  ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+                  : 'opacity-0 -translate-y-1 invisible pointer-events-none'
+              }`}
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-300"></span>
-              </span>
-              <span>PPDB 2026</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+              <div className="p-2 bg-white/95 backdrop-blur-md border border-gray-200/80 shadow-lg rounded-2xl space-y-0.5">
+                <Link
+                  to="/profil/sejarah"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <History className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Sejarah
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Perjalanan pendirian sekolah
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/profil/visi-misi"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <Target className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Visi &amp; Misi
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Arah &amp; komitmen mutu pendidikan
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/profil/sambutan-kepala-sekolah"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <GraduationCap className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Identitas Sekolah
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Sambutan kepala sekolah &amp; profil resmi
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/guru"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <Users className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Guru &amp; Tenaga Kependidikan
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Direktori dewan pendidik GTK
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
           </div>
 
-          {/* Mobile Right Action Area & Menu Toggle */}
-          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          {/* Program Keahlian */}
+          <div
+            className="relative"
+            onMouseEnter={() => handleMouseEnter('program')}
+            onMouseLeave={handleMouseLeave}
+          >
             <button
               type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
-              className="p-2 rounded-xl bg-white/60 hover:bg-white text-forest-800 transition-colors border border-white/60 shadow-2xs flex-shrink-0"
-              aria-label="Pencarian Cepat"
+              onClick={() => toggleDropdown('program')}
+              aria-expanded={activeDropdown === 'program'}
+              aria-haspopup="true"
+              aria-label="Menu Program Keahlian"
+              className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors ${
+                isProgramActive || activeDropdown === 'program'
+                  ? 'bg-[#DCECE3] text-[#164B3A] font-semibold'
+                  : 'hover:text-[#164B3A] hover:bg-[#DCECE3]/40'
+              }`}
             >
-              <Search className="w-4 h-4 text-forest-700" />
+              <span>Program Keahlian</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  activeDropdown === 'program' ? 'rotate-180 text-[#164B3A]' : 'text-gray-400'
+                }`}
+              />
             </button>
 
-            <Link
-              to="/ppdb"
-              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs flex-shrink-0"
+            <div
+              className={`absolute top-full left-0 w-80 pt-2 z-50 transition-all duration-200 ease-out transform ${
+                activeDropdown === 'program'
+                  ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+                  : 'opacity-0 -translate-y-1 invisible pointer-events-none'
+              }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
-              <span>PPDB</span>
-            </Link>
+              <div className="p-2 bg-white/95 backdrop-blur-md border border-gray-200/80 shadow-lg rounded-2xl space-y-0.5">
+                <Link
+                  to="/program-keahlian"
+                  className="flex items-center justify-between px-3 py-2 mb-1 rounded-xl bg-forest-50/60 hover:bg-[#DCECE3]/50 text-xs font-bold text-[#164B3A] transition-colors"
+                >
+                  <span>Semua Jurusan Kejuruan</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
 
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-white/60 hover:bg-white text-forest-900 transition-colors border border-white/60 shadow-2xs flex-shrink-0"
-              aria-label="Menu Navigasi"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+                <Link
+                  to="/program-keahlian/dkv"
+                  className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <img
+                    src="/images/logo-jurusan/dkv.png"
+                    alt="Logo DKV"
+                    className="w-7 h-7 object-contain flex-shrink-0"
+                  />
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Desain Komunikasi Visual
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Multimedia, animasi &amp; desain grafis
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/program-keahlian/tbsm"
+                  className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <img
+                    src="/images/logo-jurusan/tbsm.png"
+                    alt="Logo TBSM"
+                    className="w-7 h-7 object-contain flex-shrink-0"
+                  />
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Teknik Bisnis Sepeda Motor
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Teknologi otomotif roda dua
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/program-keahlian/akuntansi-bisnis-digital"
+                  className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <img
+                    src="/images/logo-jurusan/akuntansi.png"
+                    alt="Logo Akuntansi"
+                    className="w-7 h-7 object-contain flex-shrink-0"
+                  />
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Akuntansi &amp; Bisnis Digital
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Finansial &amp; e-commerce
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/program-keahlian/pertanian"
+                  className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <img
+                    src="/images/logo-jurusan/pertanian.png"
+                    alt="Logo Pertanian"
+                    className="w-7 h-7 object-contain flex-shrink-0"
+                  />
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Agribisnis Tanaman (ATPH)
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Hortikultura &amp; smart farming
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/program-keahlian/peternakan"
+                  className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <img
+                    src="/images/logo-jurusan/peternakan.png"
+                    alt="Logo Peternakan"
+                    className="w-7 h-7 object-contain flex-shrink-0"
+                  />
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Agribisnis Ternak (ATR)
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Ruminansia &amp; produksi pakan
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
           </div>
+
+          {/* Kabar & Prestasi */}
+          <div
+            className="relative"
+            onMouseEnter={() => handleMouseEnter('kabar')}
+            onMouseLeave={handleMouseLeave}
+          >
+            <button
+              type="button"
+              onClick={() => toggleDropdown('kabar')}
+              aria-expanded={activeDropdown === 'kabar'}
+              aria-haspopup="true"
+              aria-label="Menu Kabar dan Prestasi"
+              className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors ${
+                isKabarActive || activeDropdown === 'kabar'
+                  ? 'bg-[#DCECE3] text-[#164B3A] font-semibold'
+                  : 'hover:text-[#164B3A] hover:bg-[#DCECE3]/40'
+              }`}
+            >
+              <span>Kabar &amp; Prestasi</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  activeDropdown === 'kabar' ? 'rotate-180 text-[#164B3A]' : 'text-gray-400'
+                }`}
+              />
+            </button>
+
+            <div
+              className={`absolute top-full left-0 w-72 pt-2 z-50 transition-all duration-200 ease-out transform ${
+                activeDropdown === 'kabar'
+                  ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+                  : 'opacity-0 -translate-y-1 invisible pointer-events-none'
+              }`}
+            >
+              <div className="p-2 bg-white/95 backdrop-blur-md border border-gray-200/80 shadow-lg rounded-2xl space-y-0.5">
+                <Link
+                  to="/berita"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <Newspaper className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Berita
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Warta publikasi kegiatan terkini
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/agenda"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <Calendar className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Agenda
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Kalender acara &amp; kegiatan sekolah
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/prestasi"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <Award className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Prestasi
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Capaian kejuaraan siswa &amp; guru
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Layanan & Mitra */}
+          <div
+            className="relative"
+            onMouseEnter={() => handleMouseEnter('layanan')}
+            onMouseLeave={handleMouseLeave}
+          >
+            <button
+              type="button"
+              onClick={() => toggleDropdown('layanan')}
+              aria-expanded={activeDropdown === 'layanan'}
+              aria-haspopup="true"
+              aria-label="Menu Layanan dan Mitra"
+              className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors ${
+                isLayananActive || activeDropdown === 'layanan'
+                  ? 'bg-[#DCECE3] text-[#164B3A] font-semibold'
+                  : 'hover:text-[#164B3A] hover:bg-[#DCECE3]/40'
+              }`}
+            >
+              <span>Layanan &amp; Mitra</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  activeDropdown === 'layanan' ? 'rotate-180 text-[#164B3A]' : 'text-gray-400'
+                }`}
+              />
+            </button>
+
+            {/* Positioned right-0 to guarantee it never overflows viewport */}
+            <div
+              className={`absolute top-full right-0 w-72 pt-2 z-50 transition-all duration-200 ease-out transform ${
+                activeDropdown === 'layanan'
+                  ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+                  : 'opacity-0 -translate-y-1 invisible pointer-events-none'
+              }`}
+            >
+              <div className="p-2 bg-white/95 backdrop-blur-md border border-gray-200/80 shadow-lg rounded-2xl space-y-0.5">
+                <Link
+                  to="/ppdb"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <GraduationCap className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Informasi PPDB
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Alur pendaftaran peserta didik baru
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/bkk"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <Briefcase className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Kerja Sama
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Bursa Kerja Khusus &amp; mitra industri
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/kontak"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <Phone className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Kontak
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Alamat, peta lokasi &amp; layanan aduan
+                    </div>
+                  </div>
+                </Link>
+
+                <div className="border-t border-gray-100 my-1 pt-1">
+                  <Link
+                    to="/unduhan"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/30 text-gray-600 hover:text-[#164B3A] text-xs font-medium transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5 text-gray-400" />
+                    <span>Pusat Berkas &amp; Unduhan</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        {/* ========================================================================= */}
+        {/* 3. PENCARIAN BERADA DI KANAN DENGAN UKURAN COMPACT (SEARCH OVERLAY) */}
+        {/* ========================================================================= */}
+        <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
+            className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-gray-700 hover:text-[#164B3A] hover:bg-[#DCECE3]/50 border border-gray-200/80 transition-all group"
+            aria-label="Buka Pencarian Sekolah (Ctrl+K)"
+            title="Pencarian Cepat (Ctrl+K)"
+          >
+            <Search className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#164B3A] transition-colors" />
+            <span>Cari</span>
+            <kbd className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-sans font-medium text-gray-500 bg-gray-100/90 border border-gray-200 rounded">
+              Ctrl K
+            </kbd>
+          </button>
         </div>
 
-        {/* Mobile Navigation Drawer with Structured Accordion */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 p-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-white/60 shadow-2xl animate-slide-up max-h-[80vh] overflow-y-auto">
-            {/* Quick Search Button in Mobile Drawer */}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                window.dispatchEvent(new CustomEvent('open-global-search'));
-              }}
-              className="flex items-center justify-between w-full px-3.5 py-2.5 mb-3 rounded-xl bg-forest-50/80 border border-forest-100 text-forest-800 text-xs font-bold shadow-2xs"
-            >
-              <div className="flex items-center gap-2.5">
-                <Search className="w-4 h-4 text-forest-700" />
-                <span>Cari Berita, Guru, Fasilitas...</span>
-              </div>
-              <kbd className="text-[10px] px-1.5 py-0.5 bg-white rounded border border-gray-200 text-gray-500 font-mono">
-                Ctrl K
-              </kbd>
-            </button>
+        {/* ========================================================================= */}
+        {/* 4. TAMPILAN MOBILE (HAMBURGER DI KANAN, BERUBAH MENJADI DRAWER) */}
+        {/* ========================================================================= */}
+        <div className="flex lg:hidden items-center gap-2 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
+            className="p-2 rounded-xl text-gray-700 hover:text-[#164B3A] hover:bg-[#DCECE3]/40 border border-gray-200/70 transition-colors"
+            aria-label="Buka Pencarian Cepat"
+          >
+            <Search className="w-4 h-4" />
+          </button>
 
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-xl text-[#164B3A] hover:bg-[#DCECE3]/40 border border-gray-200/70 transition-colors"
+            aria-label={mobileMenuOpen ? 'Tutup Menu Navigasi' : 'Buka Menu Navigasi'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* ========================================================================= */}
+      {/* 5. MOBILE NAVIGATION DRAWER (RAPI, TENANG & TIDAK OVERFLOW VIEWPORT) */}
+      {/* ========================================================================= */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed top-20 left-0 right-0 bottom-0 bg-black/20 backdrop-blur-xs z-40 animate-fade-in">
+          <div className="bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto p-4 space-y-2">
             {/* Direct Home Link */}
             <Link
               to="/"
-              className={`flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold transition-colors mb-1 ${
-                location.pathname === '/'
-                  ? 'bg-forest-50 text-forest-900 font-bold'
-                  : 'text-gray-800 hover:bg-forest-50/60'
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                isBerandaActive
+                  ? 'bg-[#DCECE3] text-[#164B3A]'
+                  : 'text-gray-800 hover:bg-gray-100'
               }`}
             >
               <span>Beranda</span>
             </Link>
 
-            {/* Accordion Group 1: Profil */}
-            <div className="border-t border-gray-100 py-1">
+            {/* Accordion 1: Profil */}
+            <div className="border-t border-gray-100 pt-1">
               <button
                 type="button"
                 onClick={() => toggleMobileSection('profil')}
-                className="flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-bold text-forest-800 uppercase tracking-wider"
+                className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 uppercase tracking-wider"
               >
-                <span>Profil Sekolah</span>
+                <span>Profil</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    mobileExpandedSection === 'profil' ? 'rotate-180 text-forest-600' : 'text-gray-400'
+                    mobileExpandedSection === 'profil' ? 'rotate-180 text-[#164B3A]' : 'text-gray-400'
                   }`}
                 />
               </button>
               {mobileExpandedSection === 'profil' && (
                 <div className="pl-3 pr-1 py-1 space-y-1 text-xs">
                   <Link
-                    to="/profil/sambutan-kepala-sekolah"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    to="/profil/sejarah"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <GraduationCap className="w-3.5 h-3.5 text-forest-600" />
-                    <span>Sambutan Kepala Sekolah</span>
+                    <History className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Sejarah</span>
                   </Link>
                   <Link
                     to="/profil/visi-misi"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Target className="w-3.5 h-3.5 text-forest-600" />
-                    <span>Visi & Misi</span>
+                    <Target className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Visi &amp; Misi</span>
                   </Link>
                   <Link
-                    to="/profil/sejarah"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    to="/profil/sambutan-kepala-sekolah"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <History className="w-3.5 h-3.5 text-forest-600" />
-                    <span>Sejarah Sekolah</span>
-                  </Link>
-                  <Link
-                    to="/profil/struktur-organisasi"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
-                  >
-                    <Network className="w-3.5 h-3.5 text-forest-600" />
-                    <span>Struktur Organisasi</span>
+                    <GraduationCap className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Identitas Sekolah</span>
                   </Link>
                   <Link
                     to="/guru"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Users className="w-3.5 h-3.5 text-teal-600" />
-                    <span>Guru & Tenaga Pendidik</span>
-                  </Link>
-                  <Link
-                    to="/fasilitas"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
-                  >
-                    <Building2 className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>Sarana & Fasilitas</span>
+                    <Users className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Guru &amp; Tenaga Kependidikan</span>
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* Accordion Group 2: Program Keahlian */}
-            <div className="border-t border-gray-100 py-1">
+            {/* Accordion 2: Program Keahlian */}
+            <div className="border-t border-gray-100 pt-1">
               <button
                 type="button"
                 onClick={() => toggleMobileSection('program')}
-                className="flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-bold text-forest-800 uppercase tracking-wider"
+                className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 uppercase tracking-wider"
               >
-                <span>5 Program Keahlian</span>
+                <span>Program Keahlian</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    mobileExpandedSection === 'program' ? 'rotate-180 text-forest-600' : 'text-gray-400'
+                    mobileExpandedSection === 'program' ? 'rotate-180 text-[#164B3A]' : 'text-gray-400'
                   }`}
                 />
               </button>
               {mobileExpandedSection === 'program' && (
                 <div className="pl-3 pr-1 py-1 space-y-1 text-xs">
                   <Link
-                    to="/program-keahlian/pertanian"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-emerald-50 text-gray-700"
+                    to="/program-keahlian"
+                    className="flex items-center justify-between p-2 rounded-lg bg-forest-50 text-[#164B3A] font-semibold"
                   >
-                    <Sprout className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Pertanian (Agribisnis Tanaman)</span>
-                  </Link>
-                  <Link
-                    to="/program-keahlian/peternakan"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-amber-50 text-gray-700"
-                  >
-                    <Beef className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Peternakan (Agribisnis Ternak)</span>
-                  </Link>
-                  <Link
-                    to="/program-keahlian/akuntansi-bisnis-digital"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-blue-50 text-gray-700"
-                  >
-                    <TrendingUp className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Akuntansi & Bisnis Digital</span>
+                    <span>Semua Jurusan</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     to="/program-keahlian/dkv"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-purple-50 text-gray-700"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Palette className="w-3.5 h-3.5 text-purple-600" />
+                    <img src="/images/logo-jurusan/dkv.png" alt="DKV" className="w-4 h-4 object-contain" />
                     <span>Desain Komunikasi Visual (DKV)</span>
                   </Link>
                   <Link
                     to="/program-keahlian/tbsm"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-rose-50 text-gray-700"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Wrench className="w-3.5 h-3.5 text-rose-600" />
-                    <span>Teknik Sepeda Motor (TBSM)</span>
+                    <img src="/images/logo-jurusan/tbsm.png" alt="TBSM" className="w-4 h-4 object-contain" />
+                    <span>Teknik Bisnis Sepeda Motor (TBSM)</span>
                   </Link>
                   <Link
-                    to="/program-keahlian"
-                    className="flex items-center justify-between p-2 rounded-lg bg-forest-50/60 font-semibold text-forest-800"
+                    to="/program-keahlian/akuntansi-bisnis-digital"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <span>Lihat Semua Program Keahlian</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <img src="/images/logo-jurusan/akuntansi.png" alt="Akuntansi" className="w-4 h-4 object-contain" />
+                    <span>Akuntansi &amp; Bisnis Digital</span>
+                  </Link>
+                  <Link
+                    to="/program-keahlian/pertanian"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
+                  >
+                    <img src="/images/logo-jurusan/pertanian.png" alt="Pertanian" className="w-4 h-4 object-contain" />
+                    <span>Agribisnis Tanaman (ATPH)</span>
+                  </Link>
+                  <Link
+                    to="/program-keahlian/peternakan"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
+                  >
+                    <img src="/images/logo-jurusan/peternakan.png" alt="Peternakan" className="w-4 h-4 object-contain" />
+                    <span>Agribisnis Ternak (ATR)</span>
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* Accordion Group 3: Warta & Prestasi */}
-            <div className="border-t border-gray-100 py-1">
+            {/* Accordion 3: Kabar & Prestasi */}
+            <div className="border-t border-gray-100 pt-1">
               <button
                 type="button"
-                onClick={() => toggleMobileSection('warta')}
-                className="flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-bold text-forest-800 uppercase tracking-wider"
+                onClick={() => toggleMobileSection('kabar')}
+                className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 uppercase tracking-wider"
               >
-                <span>Kabar & Prestasi</span>
+                <span>Kabar &amp; Prestasi</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    mobileExpandedSection === 'warta' ? 'rotate-180 text-forest-600' : 'text-gray-400'
+                    mobileExpandedSection === 'kabar' ? 'rotate-180 text-[#164B3A]' : 'text-gray-400'
                   }`}
                 />
               </button>
-              {mobileExpandedSection === 'warta' && (
+              {mobileExpandedSection === 'kabar' && (
                 <div className="pl-3 pr-1 py-1 space-y-1 text-xs">
                   <Link
                     to="/berita"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Newspaper className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Berita & Warta</span>
+                    <Newspaper className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Berita</span>
                   </Link>
                   <Link
                     to="/agenda"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Calendar className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Agenda Kegiatan</span>
-                  </Link>
-                  <Link
-                    to="/pengumuman"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
-                  >
-                    <Megaphone className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Pengumuman Resmi</span>
+                    <Calendar className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Agenda</span>
                   </Link>
                   <Link
                     to="/prestasi"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Award className="w-3.5 h-3.5 text-yellow-600" />
-                    <span>Prestasi Siswa & Guru</span>
-                  </Link>
-                  <Link
-                    to="/galeri"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
-                  >
-                    <ImageIcon className="w-3.5 h-3.5 text-purple-600" />
-                    <span>Galeri Dokumentasi</span>
+                    <Award className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Prestasi</span>
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* Accordion Group 4: Layanan & Mitra */}
-            <div className="border-t border-gray-100 py-1">
+            {/* Accordion 4: Layanan & Mitra */}
+            <div className="border-t border-gray-100 pt-1">
               <button
                 type="button"
                 onClick={() => toggleMobileSection('layanan')}
-                className="flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-bold text-forest-800 uppercase tracking-wider"
+                className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-gray-800 uppercase tracking-wider"
               >
-                <span>Layanan & Mitra</span>
+                <span>Layanan &amp; Mitra</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    mobileExpandedSection === 'layanan' ? 'rotate-180 text-forest-600' : 'text-gray-400'
+                    mobileExpandedSection === 'layanan' ? 'rotate-180 text-[#164B3A]' : 'text-gray-400'
                   }`}
                 />
               </button>
               {mobileExpandedSection === 'layanan' && (
                 <div className="pl-3 pr-1 py-1 space-y-1 text-xs">
                   <Link
-                    to="/bkk"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    to="/ppdb"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Briefcase className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Bursa Kerja Khusus (BKK)</span>
+                    <GraduationCap className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Informasi PPDB</span>
                   </Link>
                   <Link
-                    to="/unduhan"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    to="/bkk"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Download className="w-3.5 h-3.5 text-teal-600" />
-                    <span>Pusat Unduhan Dokumen</span>
+                    <Briefcase className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Kerja Sama</span>
                   </Link>
                   <Link
                     to="/kontak"
-                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-forest-50 text-gray-700"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <Phone className="w-3.5 h-3.5 text-sky-600" />
-                    <span>Kontak & Lokasi Kampus</span>
+                    <Phone className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Kontak</span>
+                  </Link>
+                  <Link
+                    to="/unduhan"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
+                  >
+                    <Download className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Pusat Berkas &amp; Unduhan</span>
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* PPDB & Admin Portal CTA at the bottom of drawer */}
-            <div className="border-t border-gray-100 pt-3 mt-2 space-y-2">
-              <Link
-                to="/ppdb"
-                className="flex items-center justify-center gap-2 w-full p-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-forest-800 text-white text-xs font-bold shadow-xs text-center"
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
-                <span>Pendaftaran PPDB Online 2026/2027</span>
-              </Link>
+            {/* Footer link in mobile drawer */}
+            <div className="border-t border-gray-100 pt-3 mt-2">
               <Link
                 to="/admin/login"
-                className="flex items-center justify-center gap-1.5 w-full py-2 text-xs font-semibold text-gray-500 hover:text-forest-800 transition-colors"
+                className="flex items-center justify-center gap-1.5 w-full py-2 text-xs font-medium text-gray-500 hover:text-[#164B3A] transition-colors"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Portal Staf / Login Admin</span>
+                <span>Portal Staf / Pengelola CMS</span>
               </Link>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 };

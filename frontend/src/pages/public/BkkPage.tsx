@@ -451,7 +451,7 @@ export const BkkPage: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block font-semibold text-gray-700 mb-1">
-                        Nama Perusahaan / Kampus / Usaha
+                        Nama Perusahaan / Perguruan Tinggi / Usaha
                       </label>
                       <input
                         type="text"

@@ -73,11 +73,19 @@ export const PpdbPage: React.FC = () => {
 
   const getMajorIcon = (slugOrMajor: string) => {
     const s = slugOrMajor.toLowerCase();
-    if (s.includes('tanam') || s.includes('tani')) return <Sprout className="w-5 h-5 text-emerald-700" />;
-    if (s.includes('ternak')) return <Beef className="w-5 h-5 text-amber-700" />;
-    if (s.includes('dkv') || s.includes('desain')) return <Palette className="w-5 h-5 text-purple-700" />;
-    if (s.includes('tbsm') || s.includes('motor')) return <Wrench className="w-5 h-5 text-blue-700" />;
-    return <TrendingUp className="w-5 h-5 text-emerald-700" />;
+    if (s.includes('tanam') || s.includes('tani') || s.includes('pertanian') || s.includes('atph')) {
+      return <img src="/images/logo-jurusan/pertanian.png" alt="Logo Pertanian" className="w-6 h-6 object-contain" />;
+    }
+    if (s.includes('ternak') || s.includes('unggas') || s.includes('peternakan')) {
+      return <img src="/images/logo-jurusan/peternakan.png" alt="Logo Peternakan" className="w-6 h-6 object-contain" />;
+    }
+    if (s.includes('dkv') || s.includes('desain')) {
+      return <img src="/images/logo-jurusan/dkv.png" alt="Logo DKV" className="w-6 h-6 object-contain" />;
+    }
+    if (s.includes('tbsm') || s.includes('motor')) {
+      return <img src="/images/logo-jurusan/tbsm.png" alt="Logo TBSM" className="w-6 h-6 object-contain" />;
+    }
+    return <img src="/images/logo-jurusan/akuntansi.png" alt="Logo Akuntansi" className="w-6 h-6 object-contain" />;
   };
 
   if (isLoading) {

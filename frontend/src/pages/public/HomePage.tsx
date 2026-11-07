@@ -22,22 +22,54 @@ import {
   BookOpen,
   MapPin,
   ChevronRight,
-  Compass,
   CheckCircle2,
   Image as ImageIcon,
   GraduationCap,
   Briefcase,
+  Video,
+  Play,
+  Film,
 } from 'lucide-react';
 import { formatDate, truncateText } from '../../lib/utils';
 import { motion } from 'framer-motion';
 import { SeoHelmet } from '../../components/ui/SeoHelmet';
 
 const programIcons: Record<string, React.ReactNode> = {
-  pertanian: <Sprout className="w-6 h-6 text-emerald-600" />,
-  peternakan: <Beef className="w-6 h-6 text-amber-600" />,
-  'akuntansi-bisnis-digital': <TrendingUp className="w-6 h-6 text-blue-600" />,
-  dkv: <Palette className="w-6 h-6 text-purple-600" />,
-  tbsm: <Wrench className="w-6 h-6 text-rose-600" />,
+  pertanian: (
+    <img
+      src="/images/logo-jurusan/pertanian.png"
+      alt="Logo ATPH"
+      className="w-8 h-8 object-contain"
+    />
+  ),
+  peternakan: (
+    <img
+      src="/images/logo-jurusan/peternakan.png"
+      alt="Logo Peternakan"
+      className="w-8 h-8 object-contain"
+    />
+  ),
+  'akuntansi-bisnis-digital': (
+    <img
+      src="/images/logo-jurusan/akuntansi.png"
+      alt="Logo Akuntansi"
+      className="w-8 h-8 object-contain"
+    />
+  ),
+  dkv: (
+    <img
+      src="/images/logo-jurusan/dkv.png"
+      alt="Logo DKV"
+      className="w-8 h-8 object-contain"
+    />
+  ),
+  tbsm: (
+    <img
+      src="/images/logo-jurusan/tbsm.png"
+      alt="Logo TBSM"
+      className="w-8 h-8 object-contain"
+    />
+  ),
 };
 
 const programImages: Record<string, string> = {
@@ -98,9 +130,13 @@ export const HomePage: React.FC = () => {
         {/* Background Image Overlay */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/hero_school.jpg"
+            src={heroData?.imageUrl || '/images/hero_school.jpg'}
             alt="Dokumentasi Siswa SMKN 1 Pakuan Ratu"
-            className="w-full h-full object-cover opacity-35 scale-105"
+            className="w-full h-full object-cover scale-105 transition-all duration-700"
+            style={{
+              opacity: typeof heroData?.imageOpacity === 'number' ? heroData.imageOpacity : 0.35,
+              objectPosition: heroData?.objectPosition || 'center',
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/80 to-forest-900/40" />
         </div>
@@ -112,8 +148,12 @@ export const HomePage: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-800/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold backdrop-blur-md"
           >
-            <Compass className="w-3.5 h-3.5" />
-            <span>Pusat Keunggulan Pendidikan Vokasi Kabupaten Way Kanan</span>
+            <Award className="w-3.5 h-3.5 text-emerald-400" />
+            <span>
+              {heroData?.badgeText ||
+                heroData?.statsTag?.replace(/Kabupaten Way Kanan/gi, 'SMKN 1 Pakuan Ratu') ||
+                'Pusat Keunggulan Pendidikan Vokasi SMKN 1 Pakuan Ratu'}
+            </span>
           </motion.div>
 
           <motion.h1
@@ -131,8 +171,9 @@ export const HomePage: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-3xl mx-auto text-base sm:text-lg text-cream-200/90 leading-relaxed font-light"
           >
-            {heroSection?.subtitle ||
-              'SMK Negeri 1 Pakuan Ratu mendidik generasi muda berdaya saing tinggi melalui lima program keahlian unggulan berstandar industri. Mengembangkan potensi agribisnis, kreativitas digital, dan teknologi daerah.'}
+            {heroSection?.subtitle
+              ? heroSection.subtitle.replace(/Kabupaten Way Kanan/gi, 'SMKN 1 Pakuan Ratu')
+              : 'Pusat Keunggulan Pendidikan Vokasi SMKN 1 Pakuan Ratu membina generasi muda yang terampil, berkarakter mulia, dan siap berkarya nyata di dunia industri modern.'}
           </motion.p>
 
           <motion.div
@@ -244,7 +285,7 @@ export const HomePage: React.FC = () => {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-forest-100 bg-forest-900 group">
               <img
                 src="/images/campus.jpg"
-                alt="Lingkungan Kampus Hijau SMKN 1 Pakuan Ratu"
+                alt="Lingkungan Sekolah Hijau SMKN 1 Pakuan Ratu"
                 className="w-full h-[420px] object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/40 to-transparent p-8 flex flex-col justify-end text-white">
@@ -604,47 +645,114 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ------------------------------------------------------------- */}
-      {/* 8. GALERI FOTO */}
+      {/* 8. GALERI FOTO & VIDEO DOKUMENTASI KEGIATAN */}
       {/* ------------------------------------------------------------- */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
-            <span className="px-3 py-1 rounded-lg bg-purple-100 text-purple-900 text-xs font-bold uppercase tracking-wider inline-block">
-              Dokumentasi
+            <span className="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+              <Film className="w-3.5 h-3.5 text-emerald-700" />
+              Dokumentasi &amp; Multimedia
             </span>
             <h2 className="editorial-title text-3xl sm:text-4xl font-bold text-forest-900">
-              Galeri Kegiatan Siswa
+              Galeri Foto &amp; Video Kegiatan Siswa
             </h2>
+            <p className="text-sm text-gray-600 max-w-2xl">
+              Dokumentasi nyata kegiatan belajar mengajar, praktik kejuruan di laboratorium &amp; bengkel, serta aksi nyata ekstrakurikuler SMKN 1 Pakuan Ratu.
+            </p>
           </div>
           <Link
             to="/galeri"
-            className="text-xs font-bold text-forest-800 hover:text-purple-700 transition-colors flex items-center gap-1"
+            className="text-xs font-bold text-emerald-800 hover:text-emerald-950 transition-colors inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/70 backdrop-blur-md border border-white/60 shadow-sm self-start sm:self-auto hover:bg-white"
           >
-            <span>Buka Semua Album</span>
+            <span>Buka Semua Album &amp; Video</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
+        {/* Featured Video Highlights */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="group rounded-3xl overflow-hidden bg-white/40 backdrop-blur-md border border-white/40 shadow-sm p-4 hover:shadow-md transition-all">
+            <div className="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video">
+              <video
+                src="/uploads/videos/tari_video_01.mp4"
+                poster="/uploads/posters/tari_video_01_poster.jpg"
+                controls
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-3 left-3 pointer-events-none">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-black/60 backdrop-blur-md text-white border border-white/20">
+                  <Play className="w-3 h-3 text-emerald-400 fill-emerald-400" />
+                  Video Tari Tradisional
+                </span>
+              </div>
+            </div>
+            <div className="pt-3 px-1">
+              <h3 className="font-bold text-forest-900 text-sm">Dokumentasi Pentas Seni &amp; Tari Siswa</h3>
+              <p className="text-xs text-gray-500 mt-0.5">Ekstrakurikuler Seni Tari SMKN 1 Pakuan Ratu melestarikan budaya nusantara.</p>
+            </div>
+          </div>
+
+          <div className="group rounded-3xl overflow-hidden bg-white/40 backdrop-blur-md border border-white/40 shadow-sm p-4 hover:shadow-md transition-all">
+            <div className="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video">
+              <video
+                src="/uploads/videos/pertanian_video_01.mp4"
+                poster="/uploads/posters/pertanian_video_01_poster.jpg"
+                controls
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-3 left-3 pointer-events-none">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-black/60 backdrop-blur-md text-white border border-white/20">
+                  <Play className="w-3 h-3 text-emerald-400 fill-emerald-400" />
+                  Video Praktik ATPH
+                </span>
+              </div>
+            </div>
+            <div className="pt-3 px-1">
+              <h3 className="font-bold text-forest-900 text-sm">Dokumentasi Praktik Lahan &amp; Smart Farming</h3>
+              <p className="text-xs text-gray-500 mt-0.5">Jurusan Agribisnis Tanaman Pangan &amp; Hortikultura (ATPH) di lahan sekolah.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Gallery Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {[
-            { title: 'Praktik Hidroponik Greenhouse Pertanian', img: '/images/pertanian.jpg' },
-            { title: 'Studio Komputer DKV & Produksi Kreatif', img: '/images/dkv.jpg' },
-            { title: 'Bengkel Servis Sepeda Motor TBSM', img: '/images/tbsm.jpg' },
-            { title: 'Laboratorium Komputer Akuntansi & Bisnis', img: '/images/akuntansi.jpg' },
+            { title: 'Praktik Lahan & Smart Farming Pertanian', category: 'Kejuruan ATPH', img: '/images/pertanian.jpg' },
+            { title: 'Pasukan Pengibar Bendera (Paskibra)', category: 'Ekstrakurikuler', img: '/images/paskibra.jpg' },
+            { title: 'Praktik Pemeliharaan Ternak Modern', category: 'Kejuruan Peternakan', img: '/images/peternakan.jpg' },
+            { title: 'Palang Merah Remaja (PMR Wira)', category: 'Ekstrakurikuler', img: '/images/pmr.jpg' },
+            { title: 'Bengkel Servis Sepeda Motor TBSM', category: 'Kejuruan TBSM', img: '/images/tbsm.jpg' },
+            { title: 'Tim Futsal SMKN 1 Pakuan Ratu', category: 'Ekstrakurikuler', img: '/images/futsal.jpg' },
+            { title: 'Laboratorium Komputer Akuntansi Terpadu', category: 'Kejuruan Akuntansi', img: '/images/akuntansi.jpg' },
+            { title: 'Studio DKV & Kreativitas Visual Siswa', category: 'Kejuruan DKV', img: '/images/dkv.jpg' },
           ].map((item, idx) => (
-            <div
+            <Link
               key={idx}
-              className="group relative rounded-2xl overflow-hidden aspect-square bg-forest-900 shadow-sm"
+              to="/galeri"
+              className="group relative rounded-2xl overflow-hidden aspect-square bg-slate-900 shadow-sm border border-white/40 block"
             >
               <img
                 src={item.img}
                 alt={item.title}
                 className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
+                loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-end text-white">
-                <p className="text-xs font-bold leading-tight">{item.title}</p>
+              <div className="absolute top-2.5 left-2.5">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/60 backdrop-blur-md text-emerald-300 border border-white/20">
+                  {item.category}
+                </span>
               </div>
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-end text-white">
+                <p className="text-xs font-bold leading-snug drop-shadow-sm">{item.title}</p>
+                <div className="flex items-center gap-1 text-[11px] text-emerald-300 font-medium mt-1">
+                  <span>Lihat dokumentasi</span>
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
       </section>

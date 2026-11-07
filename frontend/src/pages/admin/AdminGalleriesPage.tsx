@@ -212,7 +212,7 @@ export const AdminGalleriesPage: React.FC = () => {
                     </td>
                     <td className="px-6 py-3">
                       <div className="font-bold text-gray-900">{album.title}</div>
-                      <div className="text-[11px] text-gray-400 font-mono">/galeri/{album.slug}</div>
+                      <div className="text-[11px] text-gray-400 font-sans">/galeri/{album.slug}</div>
                     </td>
                     <td className="px-6 py-3 whitespace-nowrap text-emerald-700 font-semibold">
                       <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-100 text-[11px]">

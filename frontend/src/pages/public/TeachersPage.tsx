@@ -105,7 +105,7 @@ export const TeachersPage: React.FC = () => {
                   </p>
                 )}
                 {item.nip && (
-                  <p className="text-[10px] text-gray-400 font-mono">
+                  <p className="text-[10px] text-gray-400 font-sans tabular-nums">
                     NIP: {item.nip}
                   </p>
                 )}
