@@ -487,9 +487,9 @@ async function main() {
     if (firstMedia && firstMedia.mimeType === 'image/jpeg') {
       coverUrl = firstMedia.url;
     } else if (album.slug === 'video-seni-tari-tradisional') {
-      coverUrl = '/uploads/posters/tari_video_01_poster.jpg';
+      coverUrl = '/uploads/posters/tari_video_01_poster.webp';
     } else if (album.slug === 'video-lahan-pertanian-smart-farming') {
-      coverUrl = '/uploads/posters/pertanian_video_01_poster.jpg';
+      coverUrl = '/uploads/posters/pertanian_video_01_poster.webp';
     }
 
     const gallery = await prisma.gallery.upsert({

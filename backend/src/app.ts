@@ -8,6 +8,7 @@ import { errorHandler } from './middleware/errorHandler';
 import { generalLimiter } from './middleware/rateLimiter';
 import { apiSuccess, apiError } from './utils/response';
 import { generateSitemapXml, generateRobotsTxt } from './services/sitemap.service';
+import { streamObjectToResponse } from './services/storage.service';
 
 export const app = express();
 
@@ -44,7 +45,15 @@ app.use(cookieParser(config.cookie.secret));
 // 4. Rate Limiting for general API calls
 app.use('/api', generalLimiter);
 
-// 5. Static file serving for uploaded media
+// 5. Static / Object Storage file serving for uploaded media
+app.use('/uploads', async (req, res, next) => {
+  if (config.storage.driver === 's3' && (req.method === 'GET' || req.method === 'HEAD')) {
+    const key = `uploads/${req.path.replace(/^\/+/, '')}`;
+    const streamed = await streamObjectToResponse(key, res);
+    if (streamed) return;
+  }
+  next();
+});
 app.use('/uploads', express.static(config.upload.uploadDir));
 
 // 6. Health check endpoint

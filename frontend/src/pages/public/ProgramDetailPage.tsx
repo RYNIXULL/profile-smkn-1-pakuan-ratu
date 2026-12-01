@@ -22,35 +22,35 @@ import { Skeleton, SkeletonPageHeader } from '../../components/ui/Skeleton';
 const programIcons: Record<string, React.ReactNode> = {
   pertanian: (
     <img
-      src="/images/logo-jurusan/pertanian.png"
+      src="/images/logo-jurusan/pertanian.webp"
       alt="Logo Jurusan ATPH"
       className="w-12 h-12 object-contain"
     />
   ),
   peternakan: (
     <img
-      src="/images/logo-jurusan/peternakan.png"
+      src="/images/logo-jurusan/peternakan.webp"
       alt="Logo Jurusan Peternakan"
       className="w-12 h-12 object-contain"
     />
   ),
   'akuntansi-bisnis-digital': (
     <img
-      src="/images/logo-jurusan/akuntansi.png"
+      src="/images/logo-jurusan/akuntansi.webp"
       alt="Logo Jurusan Akuntansi"
       className="w-12 h-12 object-contain"
     />
   ),
   dkv: (
     <img
-      src="/images/logo-jurusan/dkv.png"
+      src="/images/logo-jurusan/dkv.webp"
       alt="Logo Jurusan DKV"
       className="w-12 h-12 object-contain"
     />
   ),
   tbsm: (
     <img
-      src="/images/logo-jurusan/tbsm.png"
+      src="/images/logo-jurusan/tbsm.webp"
       alt="Logo Jurusan TBSM"
       className="w-12 h-12 object-contain"
     />
@@ -58,11 +58,11 @@ const programIcons: Record<string, React.ReactNode> = {
 };
 
 const programImages: Record<string, string> = {
-  pertanian: '/images/pertanian.jpg',
-  peternakan: '/images/peternakan.jpg',
-  'akuntansi-bisnis-digital': '/images/akuntansi.jpg',
-  dkv: '/images/dkv.jpg',
-  tbsm: '/images/tbsm.jpg',
+  pertanian: '/images/pertanian.webp',
+  peternakan: '/images/peternakan.webp',
+  'akuntansi-bisnis-digital': '/images/akuntansi.webp',
+  dkv: '/images/dkv.webp',
+  tbsm: '/images/tbsm.webp',
 };
 
 export const ProgramDetailPage: React.FC = () => {
@@ -134,7 +134,7 @@ export const ProgramDetailPage: React.FC = () => {
       <div className="relative rounded-3xl overflow-hidden bg-forest-900 text-white p-8 sm:p-14 shadow-xl">
         <div className="absolute inset-0 z-0">
           <img
-            src={program.imageUrl || programImages[program.slug] || '/images/campus.jpg'}
+            src={program.imageUrl || programImages[program.slug] || '/images/campus.webp'}
             alt={program.name}
             className="w-full h-full object-cover opacity-25 scale-105"
           />
@@ -245,7 +245,7 @@ export const ProgramDetailPage: React.FC = () => {
                   <img
                     src={
                       tch.photoUrl ||
-                      '/images/kepsek.jpg'
+                      '/images/kepsek.webp'
                     }
                     alt={tch.name}
                     className="w-full h-full object-cover"

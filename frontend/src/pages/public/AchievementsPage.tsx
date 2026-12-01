@@ -88,7 +88,7 @@ export const AchievementsPage: React.FC = () => {
                   <img
                     src={
                       item.photoUrl ||
-                      '/images/dkv.jpg'
+                      '/images/dkv.webp'
                     }
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

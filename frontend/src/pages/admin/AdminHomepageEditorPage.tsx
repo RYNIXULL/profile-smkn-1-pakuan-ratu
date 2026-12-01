@@ -17,13 +17,13 @@ import { toast } from '../../stores/toastStore';
 import { ImageUploadInput } from '../../components/ui/ImageUploadInput';
 
 const BANNER_PRESETS = [
-  { label: 'Gerbang Utama', url: '/images/hero_school.jpg' },
-  { label: 'Lingkungan Sekolah', url: '/images/campus.jpg' },
-  { label: 'Praktik Pertanian ATPH', url: '/images/pertanian.jpg' },
-  { label: 'Farm Peternakan', url: '/images/peternakan.jpg' },
-  { label: 'Laboratorium Akuntansi', url: '/images/akuntansi.jpg' },
-  { label: 'Studio Kreatif DKV', url: '/images/dkv.jpg' },
-  { label: 'Bengkel Servis TBSM', url: '/images/tbsm.jpg' },
+  { label: 'Gerbang Utama', url: '/images/hero_school.webp' },
+  { label: 'Lingkungan Sekolah', url: '/images/campus.webp' },
+  { label: 'Praktik Pertanian ATPH', url: '/images/pertanian.webp' },
+  { label: 'Farm Peternakan', url: '/images/peternakan.webp' },
+  { label: 'Laboratorium Akuntansi', url: '/images/akuntansi.webp' },
+  { label: 'Studio Kreatif DKV', url: '/images/dkv.webp' },
+  { label: 'Bengkel Servis TBSM', url: '/images/tbsm.webp' },
 ];
 
 export const AdminHomepageEditorPage: React.FC = () => {
@@ -42,7 +42,7 @@ export const AdminHomepageEditorPage: React.FC = () => {
   const [heroBadgeText, setHeroBadgeText] = useState(
     'Pusat Keunggulan Pendidikan Vokasi SMKN 1 Pakuan Ratu'
   );
-  const [heroBannerUrl, setHeroBannerUrl] = useState('/images/hero_school.jpg');
+  const [heroBannerUrl, setHeroBannerUrl] = useState('/images/hero_school.webp');
   const [heroBannerOpacity, setHeroBannerOpacity] = useState(0.35);
   const [primaryCtaText, setPrimaryCtaText] = useState('Jelajahi Sekolah');
   const [primaryCtaLink, setPrimaryCtaLink] = useState('#identitas-sekolah');
@@ -240,7 +240,7 @@ export const AdminHomepageEditorPage: React.FC = () => {
             {/* Background Layer with User's Chosen Opacity */}
             <div className="absolute inset-0 z-0">
               <img
-                src={heroBannerUrl || '/images/hero_school.jpg'}
+                src={heroBannerUrl || '/images/hero_school.webp'}
                 alt="Pratinjau Banner"
                 className="w-full h-full object-cover"
                 style={{ opacity: heroBannerOpacity }}

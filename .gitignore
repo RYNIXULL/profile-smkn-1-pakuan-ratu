@@ -66,3 +66,4 @@ scripts/
 *.docx
 generate_proposal_docx.py
 PROPOSAL_*
+*.pdf

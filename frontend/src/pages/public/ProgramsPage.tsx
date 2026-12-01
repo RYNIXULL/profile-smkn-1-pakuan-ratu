@@ -9,35 +9,35 @@ import { SkeletonNewsGrid } from '../../components/ui/Skeleton';
 const programIcons: Record<string, React.ReactNode> = {
   pertanian: (
     <img
-      src="/images/logo-jurusan/pertanian.png"
+      src="/images/logo-jurusan/pertanian.webp"
       alt="Logo Jurusan ATPH"
       className="w-9 h-9 object-contain"
     />
   ),
   peternakan: (
     <img
-      src="/images/logo-jurusan/peternakan.png"
+      src="/images/logo-jurusan/peternakan.webp"
       alt="Logo Jurusan Peternakan"
       className="w-9 h-9 object-contain"
     />
   ),
   'akuntansi-bisnis-digital': (
     <img
-      src="/images/logo-jurusan/akuntansi.png"
+      src="/images/logo-jurusan/akuntansi.webp"
       alt="Logo Jurusan Akuntansi"
       className="w-9 h-9 object-contain"
     />
   ),
   dkv: (
     <img
-      src="/images/logo-jurusan/dkv.png"
+      src="/images/logo-jurusan/dkv.webp"
       alt="Logo Jurusan DKV"
       className="w-9 h-9 object-contain"
     />
   ),
   tbsm: (
     <img
-      src="/images/logo-jurusan/tbsm.png"
+      src="/images/logo-jurusan/tbsm.webp"
       alt="Logo Jurusan TBSM"
       className="w-9 h-9 object-contain"
     />
@@ -45,11 +45,11 @@ const programIcons: Record<string, React.ReactNode> = {
 };
 
 const programImages: Record<string, string> = {
-  pertanian: '/images/pertanian.jpg',
-  peternakan: '/images/peternakan.jpg',
-  'akuntansi-bisnis-digital': '/images/akuntansi.jpg',
-  dkv: '/images/dkv.jpg',
-  tbsm: '/images/tbsm.jpg',
+  pertanian: '/images/pertanian.webp',
+  peternakan: '/images/peternakan.webp',
+  'akuntansi-bisnis-digital': '/images/akuntansi.webp',
+  dkv: '/images/dkv.webp',
+  tbsm: '/images/tbsm.webp',
 };
 
 export const ProgramsPage: React.FC = () => {
@@ -88,7 +88,7 @@ export const ProgramsPage: React.FC = () => {
                     src={
                       prog.imageUrl ||
                       programImages[prog.slug] ||
-                      '/images/campus.jpg'
+                      '/images/campus.webp'
                     }
                     alt={prog.name}
                     className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"

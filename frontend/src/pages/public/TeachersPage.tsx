@@ -85,7 +85,7 @@ export const TeachersPage: React.FC = () => {
                 <img
                   src={
                     item.photoUrl ||
-                    '/images/kepsek.jpg'
+                    '/images/kepsek.webp'
                   }
                   alt={item.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

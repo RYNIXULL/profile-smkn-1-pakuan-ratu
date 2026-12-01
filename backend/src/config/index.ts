@@ -53,6 +53,19 @@ export const config = {
     allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/jpg'],
     uploadDir: path.resolve(__dirname, '../../uploads'),
   },
+
+  storage: {
+    driver: (process.env.STORAGE_DRIVER || 'local') as 'local' | 's3',
+    s3: {
+      endpoint: process.env.S3_ENDPOINT || '',
+      region: process.env.S3_REGION || 'us-east-005',
+      bucket: process.env.S3_BUCKET || '',
+      publicUrl: (process.env.S3_PUBLIC_URL || '').replace(/\/+$/, ''),
+      privateBucket: process.env.S3_PRIVATE_BUCKET !== 'false',
+      accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+      secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+    },
+  },
   
   rateLimit: {
     windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10), // 15 mins

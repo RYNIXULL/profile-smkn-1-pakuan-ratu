@@ -55,7 +55,7 @@ export const AdminLoginPage: React.FC = () => {
         <div className="text-center space-y-3">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg border border-slate-200">
             <img
-              src="/images/logo/logo-sekolah.png"
+              src="/images/logo/logo-sekolah.webp"
               alt="Logo SMKN 1 Pakuan Ratu"
               className="w-full h-full object-contain"
             />

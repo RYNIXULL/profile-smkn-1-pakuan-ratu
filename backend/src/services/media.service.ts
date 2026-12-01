@@ -1,6 +1,6 @@
 import { prisma } from '../config/database';
 import { logAudit } from './audit.service';
-import fs from 'fs';
+import { deleteObject } from './storage.service';
 
 export async function getAdminMedia(params?: {
   page?: number;
@@ -87,14 +87,8 @@ export async function deleteMediaRecord(id: string, userId: string, ipAddress?: 
   const media = await prisma.media.findUnique({ where: { id } });
   if (!media) throw new Error('Media tidak ditemukan.');
 
-  // Remove physical file safely if exists
-  if (fs.existsSync(media.path)) {
-    try {
-      await fs.promises.unlink(media.path);
-    } catch (err) {
-      console.warn('Gagal menghapus file fisik:', err);
-    }
-  }
+  // Remove physical file or S3 object safely
+  await deleteObject(media.path);
 
   await prisma.media.delete({ where: { id } });
 

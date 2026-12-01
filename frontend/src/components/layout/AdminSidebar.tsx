@@ -87,7 +87,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ mobileOpen, setMobil
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white/10 p-1 flex items-center justify-center flex-shrink-0 shadow-sm">
               <img
-                src="/images/logo/logo-sekolah.png"
+                src="/images/logo/logo-sekolah.webp"
                 alt="Logo SMKN 1 Pakuan Ratu"
                 className="w-full h-full object-contain"
               />

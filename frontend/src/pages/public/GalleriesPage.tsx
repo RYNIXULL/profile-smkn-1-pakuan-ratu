@@ -86,7 +86,7 @@ export const GalleriesPage: React.FC = () => {
             const coverImage =
               album.coverUrl ||
               album.items?.[0]?.media?.url ||
-              '/images/gerbang_sekolah.jpg';
+              '/images/gerbang_sekolah.webp';
 
             const itemCount = album._count?.items || album.items?.length || 0;
 

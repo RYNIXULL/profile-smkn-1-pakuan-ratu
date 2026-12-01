@@ -103,7 +103,7 @@ export const Navbar: React.FC = () => {
         >
           <div className="w-10 h-10 rounded-xl bg-forest-50 border border-forest-100 p-1 flex items-center justify-center shadow-2xs group-hover:border-[#164B3A]/30 transition-colors flex-shrink-0">
             <img
-              src="/images/logo/logo-sekolah.png"
+              src="/images/logo/logo-sekolah.webp"
               alt="Logo Resmi SMKN 1 Pakuan Ratu"
               className="w-full h-full object-contain"
             />
@@ -289,7 +289,7 @@ export const Navbar: React.FC = () => {
                   className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
                 >
                   <img
-                    src="/images/logo-jurusan/dkv.png"
+                    src="/images/logo-jurusan/dkv.webp"
                     alt="Logo DKV"
                     className="w-7 h-7 object-contain flex-shrink-0"
                   />
@@ -308,7 +308,7 @@ export const Navbar: React.FC = () => {
                   className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
                 >
                   <img
-                    src="/images/logo-jurusan/tbsm.png"
+                    src="/images/logo-jurusan/tbsm.webp"
                     alt="Logo TBSM"
                     className="w-7 h-7 object-contain flex-shrink-0"
                   />
@@ -327,7 +327,7 @@ export const Navbar: React.FC = () => {
                   className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
                 >
                   <img
-                    src="/images/logo-jurusan/akuntansi.png"
+                    src="/images/logo-jurusan/akuntansi.webp"
                     alt="Logo Akuntansi"
                     className="w-7 h-7 object-contain flex-shrink-0"
                   />
@@ -346,7 +346,7 @@ export const Navbar: React.FC = () => {
                   className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
                 >
                   <img
-                    src="/images/logo-jurusan/pertanian.png"
+                    src="/images/logo-jurusan/pertanian.webp"
                     alt="Logo Pertanian"
                     className="w-7 h-7 object-contain flex-shrink-0"
                   />
@@ -365,7 +365,7 @@ export const Navbar: React.FC = () => {
                   className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
                 >
                   <img
-                    src="/images/logo-jurusan/peternakan.png"
+                    src="/images/logo-jurusan/peternakan.webp"
                     alt="Logo Peternakan"
                     className="w-7 h-7 object-contain flex-shrink-0"
                   />
@@ -707,35 +707,35 @@ export const Navbar: React.FC = () => {
                     to="/program-keahlian/dkv"
                     className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <img src="/images/logo-jurusan/dkv.png" alt="DKV" className="w-4 h-4 object-contain" />
+                    <img src="/images/logo-jurusan/dkv.webp" alt="DKV" className="w-4 h-4 object-contain" />
                     <span>Desain Komunikasi Visual (DKV)</span>
                   </Link>
                   <Link
                     to="/program-keahlian/tbsm"
                     className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <img src="/images/logo-jurusan/tbsm.png" alt="TBSM" className="w-4 h-4 object-contain" />
+                    <img src="/images/logo-jurusan/tbsm.webp" alt="TBSM" className="w-4 h-4 object-contain" />
                     <span>Teknik Bisnis Sepeda Motor (TBSM)</span>
                   </Link>
                   <Link
                     to="/program-keahlian/akuntansi-bisnis-digital"
                     className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <img src="/images/logo-jurusan/akuntansi.png" alt="Akuntansi" className="w-4 h-4 object-contain" />
+                    <img src="/images/logo-jurusan/akuntansi.webp" alt="Akuntansi" className="w-4 h-4 object-contain" />
                     <span>Akuntansi &amp; Bisnis Digital</span>
                   </Link>
                   <Link
                     to="/program-keahlian/pertanian"
                     className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <img src="/images/logo-jurusan/pertanian.png" alt="Pertanian" className="w-4 h-4 object-contain" />
+                    <img src="/images/logo-jurusan/pertanian.webp" alt="Pertanian" className="w-4 h-4 object-contain" />
                     <span>Agribisnis Tanaman (ATPH)</span>
                   </Link>
                   <Link
                     to="/program-keahlian/peternakan"
                     className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
                   >
-                    <img src="/images/logo-jurusan/peternakan.png" alt="Peternakan" className="w-4 h-4 object-contain" />
+                    <img src="/images/logo-jurusan/peternakan.webp" alt="Peternakan" className="w-4 h-4 object-contain" />
                     <span>Agribisnis Ternak (ATR)</span>
                   </Link>
                 </div>

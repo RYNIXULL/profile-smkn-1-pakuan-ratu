@@ -37,35 +37,35 @@ import { SeoHelmet } from '../../components/ui/SeoHelmet';
 const programIcons: Record<string, React.ReactNode> = {
   pertanian: (
     <img
-      src="/images/logo-jurusan/pertanian.png"
+      src="/images/logo-jurusan/pertanian.webp"
       alt="Logo ATPH"
       className="w-8 h-8 object-contain"
     />
   ),
   peternakan: (
     <img
-      src="/images/logo-jurusan/peternakan.png"
+      src="/images/logo-jurusan/peternakan.webp"
       alt="Logo Peternakan"
       className="w-8 h-8 object-contain"
     />
   ),
   'akuntansi-bisnis-digital': (
     <img
-      src="/images/logo-jurusan/akuntansi.png"
+      src="/images/logo-jurusan/akuntansi.webp"
       alt="Logo Akuntansi"
       className="w-8 h-8 object-contain"
     />
   ),
   dkv: (
     <img
-      src="/images/logo-jurusan/dkv.png"
+      src="/images/logo-jurusan/dkv.webp"
       alt="Logo DKV"
       className="w-8 h-8 object-contain"
     />
   ),
   tbsm: (
     <img
-      src="/images/logo-jurusan/tbsm.png"
+      src="/images/logo-jurusan/tbsm.webp"
       alt="Logo TBSM"
       className="w-8 h-8 object-contain"
     />
@@ -73,11 +73,11 @@ const programIcons: Record<string, React.ReactNode> = {
 };
 
 const programImages: Record<string, string> = {
-  pertanian: '/images/pertanian.jpg',
-  peternakan: '/images/peternakan.jpg',
-  'akuntansi-bisnis-digital': '/images/akuntansi.jpg',
-  dkv: '/images/dkv.jpg',
-  tbsm: '/images/tbsm.jpg',
+  pertanian: '/images/pertanian.webp',
+  peternakan: '/images/peternakan.webp',
+  'akuntansi-bisnis-digital': '/images/akuntansi.webp',
+  dkv: '/images/dkv.webp',
+  tbsm: '/images/tbsm.webp',
 };
 
 export const HomePage: React.FC = () => {
@@ -130,7 +130,7 @@ export const HomePage: React.FC = () => {
         {/* Background Image Overlay */}
         <div className="absolute inset-0 z-0">
           <img
-            src={heroData?.imageUrl || '/images/hero_school.jpg'}
+            src={heroData?.imageUrl || '/images/hero_school.webp'}
             alt="Dokumentasi Siswa SMKN 1 Pakuan Ratu"
             className="w-full h-full object-cover scale-105 transition-all duration-700"
             style={{
@@ -284,7 +284,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-forest-100 bg-forest-900 group">
               <img
-                src="/images/campus.jpg"
+                src="/images/campus.webp"
                 alt="Lingkungan Sekolah Hijau SMKN 1 Pakuan Ratu"
                 className="w-full h-[420px] object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
               />
@@ -380,7 +380,7 @@ export const HomePage: React.FC = () => {
                   src={
                     prog.imageUrl ||
                     programImages[prog.slug] ||
-                    '/images/campus.jpg'
+                    '/images/campus.webp'
                   }
                   alt={prog.name}
                   className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-90 transition-all duration-500"
@@ -496,7 +496,7 @@ export const HomePage: React.FC = () => {
                 <img
                   src={
                     ach.photoUrl ||
-                    '/images/dkv.jpg'
+                    '/images/dkv.webp'
                   }
                   alt={ach.title}
                   className="w-full h-full object-cover"
@@ -564,7 +564,7 @@ export const HomePage: React.FC = () => {
                     <img
                       src={
                         item.thumbnailUrl ||
-                        '/images/pertanian.jpg'
+                        '/images/pertanian.webp'
                       }
                       alt={item.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -676,7 +676,7 @@ export const HomePage: React.FC = () => {
             <div className="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video">
               <video
                 src="/uploads/videos/tari_video_01.mp4"
-                poster="/uploads/posters/tari_video_01_poster.jpg"
+                poster="/uploads/posters/tari_video_01_poster.webp"
                 controls
                 preload="metadata"
                 className="w-full h-full object-cover"
@@ -698,7 +698,7 @@ export const HomePage: React.FC = () => {
             <div className="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video">
               <video
                 src="/uploads/videos/pertanian_video_01.mp4"
-                poster="/uploads/posters/pertanian_video_01_poster.jpg"
+                poster="/uploads/posters/pertanian_video_01_poster.webp"
                 controls
                 preload="metadata"
                 className="w-full h-full object-cover"
@@ -720,14 +720,14 @@ export const HomePage: React.FC = () => {
         {/* Gallery Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {[
-            { title: 'Praktik Lahan & Smart Farming Pertanian', category: 'Kejuruan ATPH', img: '/images/pertanian.jpg' },
-            { title: 'Pasukan Pengibar Bendera (Paskibra)', category: 'Ekstrakurikuler', img: '/images/paskibra.jpg' },
-            { title: 'Praktik Pemeliharaan Ternak Modern', category: 'Kejuruan Peternakan', img: '/images/peternakan.jpg' },
-            { title: 'Palang Merah Remaja (PMR Wira)', category: 'Ekstrakurikuler', img: '/images/pmr.jpg' },
-            { title: 'Bengkel Servis Sepeda Motor TBSM', category: 'Kejuruan TBSM', img: '/images/tbsm.jpg' },
-            { title: 'Tim Futsal SMKN 1 Pakuan Ratu', category: 'Ekstrakurikuler', img: '/images/futsal.jpg' },
-            { title: 'Laboratorium Komputer Akuntansi Terpadu', category: 'Kejuruan Akuntansi', img: '/images/akuntansi.jpg' },
-            { title: 'Studio DKV & Kreativitas Visual Siswa', category: 'Kejuruan DKV', img: '/images/dkv.jpg' },
+            { title: 'Praktik Lahan & Smart Farming Pertanian', category: 'Kejuruan ATPH', img: '/images/pertanian.webp' },
+            { title: 'Pasukan Pengibar Bendera (Paskibra)', category: 'Ekstrakurikuler', img: '/images/paskibra.webp' },
+            { title: 'Praktik Pemeliharaan Ternak Modern', category: 'Kejuruan Peternakan', img: '/images/peternakan.webp' },
+            { title: 'Palang Merah Remaja (PMR Wira)', category: 'Ekstrakurikuler', img: '/images/pmr.webp' },
+            { title: 'Bengkel Servis Sepeda Motor TBSM', category: 'Kejuruan TBSM', img: '/images/tbsm.webp' },
+            { title: 'Tim Futsal SMKN 1 Pakuan Ratu', category: 'Ekstrakurikuler', img: '/images/futsal.webp' },
+            { title: 'Laboratorium Komputer Akuntansi Terpadu', category: 'Kejuruan Akuntansi', img: '/images/akuntansi.webp' },
+            { title: 'Studio DKV & Kreativitas Visual Siswa', category: 'Kejuruan DKV', img: '/images/dkv.webp' },
           ].map((item, idx) => (
             <Link
               key={idx}

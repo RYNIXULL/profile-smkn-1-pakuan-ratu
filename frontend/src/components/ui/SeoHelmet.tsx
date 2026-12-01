@@ -16,7 +16,7 @@ export interface SeoHelmetProps {
 const DEFAULT_TITLE = 'SMKN 1 Pakuan Ratu - Berakar pada Potensi, Tumbuh Menuju Masa Depan';
 const DEFAULT_DESC =
   'Website Resmi SMK Negeri 1 Pakuan Ratu, Kabupaten Way Kanan, Lampung. Pusat keunggulan pendidikan vokasi Pertanian, Peternakan, Akuntansi & Bisnis Digital, DKV, dan TBSM.';
-const DEFAULT_IMAGE = '/images/hero_school.jpg';
+const DEFAULT_IMAGE = '/images/hero_school.webp';
 const SITE_NAME = 'SMKN 1 Pakuan Ratu';
 
 export const SeoHelmet: React.FC<SeoHelmetProps> = ({

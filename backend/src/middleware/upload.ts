@@ -6,6 +6,7 @@ import crypto from 'crypto';
 import { Request, Response, NextFunction } from 'express';
 import { config } from '../config';
 import { apiError } from '../utils/response';
+import { uploadObject } from '../services/storage.service';
 
 // Ensure upload directory exists
 if (!fs.existsSync(config.upload.uploadDir)) {
@@ -50,7 +51,6 @@ export interface ProcessedFile {
 export async function processAndSaveImage(file: Express.Multer.File): Promise<ProcessedFile> {
   const randomName = crypto.randomBytes(16).toString('hex');
   const filename = `${randomName}.webp`;
-  const filePath = path.join(config.upload.uploadDir, filename);
 
   // Sharp inspects the buffer and reprocesses it to WebP (stripping EXIF metadata & script payloads)
   const image = sharp(file.buffer);
@@ -66,15 +66,19 @@ export async function processAndSaveImage(file: Express.Multer.File): Promise<Pr
     .webp({ quality: 85 })
     .toBuffer();
 
-  await fs.promises.writeFile(filePath, transformedBuffer);
+  const { storagePath, publicUrl } = await uploadObject(
+    `uploads/${filename}`,
+    transformedBuffer,
+    'image/webp'
+  );
 
   const finalMetadata = await sharp(transformedBuffer).metadata();
 
   return {
     filename,
     originalName: path.basename(file.originalname).slice(0, 100),
-    path: filePath,
-    url: `/uploads/${filename}`,
+    path: storagePath,
+    url: publicUrl,
     mimeType: 'image/webp',
     sizeBytes: transformedBuffer.length,
     width: finalMetadata.width,

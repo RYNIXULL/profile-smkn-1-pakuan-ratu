@@ -9,7 +9,7 @@ export const AdminSettingsPage: React.FC = () => {
   const queryClient = useQueryClient();
 
   const [schoolName, setSchoolName] = useState('');
-  const [schoolLogo, setSchoolLogo] = useState('/images/logo/logo-sekolah.png');
+  const [schoolLogo, setSchoolLogo] = useState('/images/logo/logo-sekolah.webp');
   const [schoolTagline, setSchoolTagline] = useState('');
   const [schoolAddress, setSchoolAddress] = useState('');
   const [schoolPhone, setSchoolPhone] = useState('');
@@ -28,7 +28,7 @@ export const AdminSettingsPage: React.FC = () => {
     if (settingsList) {
       const getVal = (k: string) => settingsList.find((s) => s.key === k)?.value || '';
       setSchoolName(getVal('school_name'));
-      setSchoolLogo(getVal('school_logo') || '/images/logo/logo-sekolah.png');
+      setSchoolLogo(getVal('school_logo') || '/images/logo/logo-sekolah.webp');
       setSchoolTagline(getVal('school_tagline'));
       setSchoolAddress(getVal('school_address'));
       setSchoolPhone(getVal('school_phone'));

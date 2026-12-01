@@ -146,7 +146,7 @@ export const NewsPage: React.FC = () => {
                   <img
                     src={
                       item.thumbnailUrl ||
-                      '/images/pertanian.jpg'
+                      '/images/pertanian.webp'
                     }
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

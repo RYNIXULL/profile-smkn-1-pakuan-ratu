@@ -80,7 +80,7 @@ export const FacilitiesPage: React.FC = () => {
                   <img
                     src={
                       item.imageUrl ||
-                      '/images/campus.jpg'
+                      '/images/campus.webp'
                     }
                     alt={item.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
