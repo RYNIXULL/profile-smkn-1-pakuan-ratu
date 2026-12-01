@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/admin/
 
-Sitemap: https://smkn1pakuanratu.sch.id/sitemap.xml
+Sitemap: https://smkn1pakuanratu.web.id/sitemap.xml

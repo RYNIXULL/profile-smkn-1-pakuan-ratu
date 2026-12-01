@@ -7,7 +7,11 @@ interface SitemapUrl {
   priority?: string;
 }
 
-const BASE_URL = process.env.PUBLIC_SITE_URL || 'https://smkn1pakuanratu.sch.id';
+const BASE_URL = (
+  process.env.PUBLIC_SITE_URL ||
+  process.env.FRONTEND_URL ||
+  'https://smkn1pakuanratu.web.id'
+).replace(/\/+$/, '');
 
 function escapeXml(unsafe: string): string {
   return unsafe.replace(/[<>&'"]/g, (c) => {
@@ -35,6 +39,7 @@ export async function generateSitemapXml(): Promise<string> {
     { loc: `${BASE_URL}/bkk`, changefreq: 'weekly', priority: '0.85' },
     { loc: `${BASE_URL}/unduhan`, changefreq: 'weekly', priority: '0.8' },
     { loc: `${BASE_URL}/berita`, changefreq: 'daily', priority: '0.85' },
+    { loc: `${BASE_URL}/pengumuman`, changefreq: 'daily', priority: '0.8' },
     { loc: `${BASE_URL}/agenda`, changefreq: 'weekly', priority: '0.8' },
     { loc: `${BASE_URL}/guru`, changefreq: 'monthly', priority: '0.75' },
     { loc: `${BASE_URL}/fasilitas`, changefreq: 'monthly', priority: '0.7' },

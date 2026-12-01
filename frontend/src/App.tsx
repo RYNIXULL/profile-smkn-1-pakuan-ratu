@@ -1,5 +1,6 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
+import { SeoManager } from './components/common/SeoManager';
 import { PublicLayout } from './layouts/PublicLayout';
 import { AdminLayout } from './layouts/AdminLayout';
 
@@ -48,7 +49,9 @@ import { AdminDownloadsPage } from './pages/admin/AdminDownloadsPage';
 
 export const App: React.FC = () => {
   return (
-    <Routes>
+    <>
+      <SeoManager />
+      <Routes>
       {/* ------------------------------------------------------------- */}
       {/* PUBLIC WEBSITE ROUTES */}
       {/* ------------------------------------------------------------- */}
@@ -122,6 +125,7 @@ export const App: React.FC = () => {
         <Route path="audit-logs" element={<AdminAuditLogsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 };
