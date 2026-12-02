@@ -119,6 +119,8 @@ export const NewsDetailPage: React.FC = () => {
       {item.thumbnailUrl && (
         <div className="rounded-3xl overflow-hidden shadow-md bg-forest-900 aspect-video max-h-[480px]">
           <img
+            loading="lazy"
+            decoding="async"
             src={item.thumbnailUrl}
             alt={item.title}
             className="w-full h-full object-cover"

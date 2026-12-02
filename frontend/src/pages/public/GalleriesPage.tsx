@@ -99,6 +99,8 @@ export const GalleriesPage: React.FC = () => {
                 <div>
                   <div className="relative h-60 overflow-hidden bg-forest-950">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={coverImage}
                       alt={album.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

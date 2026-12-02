@@ -37,6 +37,8 @@ import { SeoHelmet } from '../../components/ui/SeoHelmet';
 const programIcons: Record<string, React.ReactNode> = {
   pertanian: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/pertanian.webp"
       alt="Logo ATPH"
       className="w-8 h-8 object-contain"
@@ -44,6 +46,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   peternakan: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/peternakan.webp"
       alt="Logo Peternakan"
       className="w-8 h-8 object-contain"
@@ -51,6 +55,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   'akuntansi-bisnis-digital': (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/akuntansi.webp"
       alt="Logo Akuntansi"
       className="w-8 h-8 object-contain"
@@ -58,6 +64,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   dkv: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/dkv.webp"
       alt="Logo DKV"
       className="w-8 h-8 object-contain"
@@ -65,6 +73,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   tbsm: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/tbsm.webp"
       alt="Logo TBSM"
       className="w-8 h-8 object-contain"
@@ -132,6 +142,8 @@ export const HomePage: React.FC = () => {
           <img
             src={heroData?.imageUrl || '/images/hero_school.webp'}
             alt="Dokumentasi Siswa SMKN 1 Pakuan Ratu"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover scale-105 transition-all duration-700"
             style={{
               opacity: typeof heroData?.imageOpacity === 'number' ? heroData.imageOpacity : 0.35,
@@ -142,39 +154,24 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8 py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-800/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold backdrop-blur-md"
-          >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-800/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold backdrop-blur-md">
             <Award className="w-3.5 h-3.5 text-emerald-400" />
             <span>
               {heroData?.badgeText ||
                 heroData?.statsTag?.replace(/Kabupaten Way Kanan/gi, 'SMKN 1 Pakuan Ratu') ||
                 'Pusat Keunggulan Pendidikan Vokasi SMKN 1 Pakuan Ratu'}
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="editorial-title text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]"
-          >
+          <h1 className="editorial-title text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]">
             {heroSection?.title || 'Berakar Kuat, Tumbuh Hebat'}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="max-w-3xl mx-auto text-base sm:text-lg text-cream-200/90 leading-relaxed font-light"
-          >
+          <p className="max-w-3xl mx-auto text-base sm:text-lg text-cream-200/90 leading-relaxed font-light">
             {heroSection?.subtitle
               ? heroSection.subtitle.replace(/Kabupaten Way Kanan/gi, 'SMKN 1 Pakuan Ratu')
               : 'Pusat Keunggulan Pendidikan Vokasi SMKN 1 Pakuan Ratu membina generasi muda yang terampil, berkarakter mulia, dan siap berkarya nyata di dunia industri modern.'}
-          </motion.p>
+          </p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -284,6 +281,8 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-forest-100 bg-forest-900 group">
               <img
+                loading="lazy"
+                decoding="async"
                 src="/images/campus.webp"
                 alt="Lingkungan Sekolah Hijau SMKN 1 Pakuan Ratu"
                 className="w-full h-[420px] object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
@@ -377,6 +376,8 @@ export const HomePage: React.FC = () => {
               {/* Header Visual Image */}
               <div className="relative h-48 overflow-hidden bg-forest-900">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={
                     prog.imageUrl ||
                     programImages[prog.slug] ||
@@ -494,6 +495,8 @@ export const HomePage: React.FC = () => {
             >
               <div className="w-full sm:w-36 h-36 rounded-xl overflow-hidden bg-forest-100 flex-shrink-0">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={
                     ach.photoUrl ||
                     '/images/dkv.webp'
@@ -562,6 +565,8 @@ export const HomePage: React.FC = () => {
                 >
                   <div className="w-full sm:w-48 h-32 rounded-xl overflow-hidden bg-forest-100 flex-shrink-0">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={
                         item.thumbnailUrl ||
                         '/images/pertanian.webp'

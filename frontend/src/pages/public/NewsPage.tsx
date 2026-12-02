@@ -144,6 +144,8 @@ export const NewsPage: React.FC = () => {
               <div>
                 <div className="relative h-48 overflow-hidden bg-forest-900">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={
                       item.thumbnailUrl ||
                       '/images/pertanian.webp'

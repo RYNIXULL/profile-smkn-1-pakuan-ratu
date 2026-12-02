@@ -78,6 +78,8 @@ export const FacilitiesPage: React.FC = () => {
               <div>
                 <div className="relative h-52 overflow-hidden bg-forest-900">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={
                       item.imageUrl ||
                       '/images/campus.webp'

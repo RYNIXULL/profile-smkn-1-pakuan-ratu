@@ -323,7 +323,7 @@ export const BkkPage: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-gray-100 flex items-center justify-center p-1 overflow-hidden">
                         {p.logoUrl ? (
-                          <img src={p.logoUrl} alt={p.name} className="w-full h-full object-cover rounded-xl" />
+                          <img loading="lazy" decoding="async" src={p.logoUrl} alt={p.name} className="w-full h-full object-cover rounded-xl" />
                         ) : (
                           <Building2 className="w-6 h-6 text-gray-400" />
                         )}

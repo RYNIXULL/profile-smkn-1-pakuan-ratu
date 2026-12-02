@@ -12,7 +12,7 @@ const FALLBACK_PAGES: Record<string, { title: string; content: string }> = {
     title: 'Sambutan Kepala Sekolah',
     content: `
       <div class="flex flex-col md:flex-row gap-6 items-start mb-6 p-4 rounded-2xl bg-forest-50/60 border border-forest-100">
-        <img src="/images/kepsek.webp" alt="Deni Anggara, S.T. - Kepala Sekolah SMKN 1 Pakuan Ratu" class="w-44 h-56 rounded-xl object-cover shadow-sm flex-shrink-0" />
+        <img loading="lazy" decoding="async" src="/images/kepsek.webp" alt="Deni Anggara, S.T. - Kepala Sekolah SMKN 1 Pakuan Ratu" class="w-44 h-56 rounded-xl object-cover shadow-sm flex-shrink-0" />
         <div class="space-y-1">
           <h3 class="text-lg font-bold text-gray-900">Deni Anggara, S.T.</h3>
           <p class="text-xs font-semibold text-emerald-800">Kepala SMK Negeri 1 Pakuan Ratu</p>
@@ -43,7 +43,7 @@ const FALLBACK_PAGES: Record<string, { title: string; content: string }> = {
     title: 'Sejarah Singkat SMKN 1 Pakuan Ratu',
     content: `
       <div class="mb-6 rounded-2xl overflow-hidden shadow-md">
-        <img src="/images/gerbang_sekolah.webp" alt="Gerbang Utama SMKN 1 Pakuan Ratu" class="w-full h-72 sm:h-96 object-cover" />
+        <img loading="lazy" decoding="async" src="/images/gerbang_sekolah.webp" alt="Gerbang Utama SMKN 1 Pakuan Ratu" class="w-full h-72 sm:h-96 object-cover" />
       </div>
       <p>SMKN 1 Pakuan Ratu didirikan sebagai wujud komitmen luhur pemerintah dan masyarakat dalam menghadirkan pendidikan kejuruan bermutu tinggi yang berpijak pada potensi agraris dan kebutuhan industri daerah di Way Kanan, Lampung.</p>
       <p>Berawal dari semangat mencetak generasi muda yang mandiri, terampil, dan berkarakter, sekolah ini terus bertransformasi dengan melengkapi fasilitas laboratorium berstandar industri pada lima program keahlian unggulan: Agribisnis Tanaman (Pertanian), Agribisnis Ternak (Peternakan), Akuntansi dan Bisnis Digital, Desain Komunikasi Visual (DKV), dan Teknik dan Bisnis Sepeda Motor (TBSM).</p>

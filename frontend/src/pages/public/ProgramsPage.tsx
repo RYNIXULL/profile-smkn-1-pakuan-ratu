@@ -9,6 +9,8 @@ import { SkeletonNewsGrid } from '../../components/ui/Skeleton';
 const programIcons: Record<string, React.ReactNode> = {
   pertanian: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/pertanian.webp"
       alt="Logo Jurusan ATPH"
       className="w-9 h-9 object-contain"
@@ -16,6 +18,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   peternakan: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/peternakan.webp"
       alt="Logo Jurusan Peternakan"
       className="w-9 h-9 object-contain"
@@ -23,6 +27,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   'akuntansi-bisnis-digital': (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/akuntansi.webp"
       alt="Logo Jurusan Akuntansi"
       className="w-9 h-9 object-contain"
@@ -30,6 +36,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   dkv: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/dkv.webp"
       alt="Logo Jurusan DKV"
       className="w-9 h-9 object-contain"
@@ -37,6 +45,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   tbsm: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/tbsm.webp"
       alt="Logo Jurusan TBSM"
       className="w-9 h-9 object-contain"
@@ -85,6 +95,8 @@ export const ProgramsPage: React.FC = () => {
               <div>
                 <div className="relative h-52 overflow-hidden bg-forest-900">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={
                       prog.imageUrl ||
                       programImages[prog.slug] ||

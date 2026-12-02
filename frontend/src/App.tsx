@@ -1,56 +1,63 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { SeoManager } from './components/common/SeoManager';
 import { PublicLayout } from './layouts/PublicLayout';
-import { AdminLayout } from './layouts/AdminLayout';
-
-// Public Pages
 import { HomePage } from './pages/public/HomePage';
-import { ProfilPage } from './pages/public/ProfilPage';
-import { ProgramsPage } from './pages/public/ProgramsPage';
-import { ProgramDetailPage } from './pages/public/ProgramDetailPage';
-import { NewsPage } from './pages/public/NewsPage';
-import { NewsDetailPage } from './pages/public/NewsDetailPage';
-import { EventsPage } from './pages/public/EventsPage';
-import { AnnouncementsPage } from './pages/public/AnnouncementsPage';
-import { AchievementsPage } from './pages/public/AchievementsPage';
-import { TeachersPage } from './pages/public/TeachersPage';
-import { FacilitiesPage } from './pages/public/FacilitiesPage';
-import { GalleriesPage } from './pages/public/GalleriesPage';
-import { GalleryDetailPage } from './pages/public/GalleryDetailPage';
-import { ContactPage } from './pages/public/ContactPage';
-import { NotFoundPage } from './pages/public/NotFoundPage';
-import { PpdbPage } from './pages/public/PpdbPage';
-import { BkkPage } from './pages/public/BkkPage';
-import { DownloadsPage } from './pages/public/DownloadsPage';
 
-// Admin Pages
-import { AdminLoginPage } from './pages/admin/AdminLoginPage';
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
-import { AdminNewsListPage } from './pages/admin/AdminNewsListPage';
-import { AdminNewsEditorPage } from './pages/admin/AdminNewsEditorPage';
-import { AdminEventsPage } from './pages/admin/AdminEventsPage';
-import { AdminAnnouncementsPage } from './pages/admin/AdminAnnouncementsPage';
-import { AdminAchievementsPage } from './pages/admin/AdminAchievementsPage';
-import { AdminProgramsPage } from './pages/admin/AdminProgramsPage';
-import { AdminTeachersPage } from './pages/admin/AdminTeachersPage';
-import { AdminFacilitiesPage } from './pages/admin/AdminFacilitiesPage';
-import { AdminGalleriesPage } from './pages/admin/AdminGalleriesPage';
-import { AdminMediaPage } from './pages/admin/AdminMediaPage';
-import { AdminPagesEditorPage } from './pages/admin/AdminPagesEditorPage';
-import { AdminHomepageEditorPage } from './pages/admin/AdminHomepageEditorPage';
-import { AdminContactsPage } from './pages/admin/AdminContactsPage';
-import { AdminUsersPage } from './pages/admin/AdminUsersPage';
-import { AdminAuditLogsPage } from './pages/admin/AdminAuditLogsPage';
-import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
-import { AdminPpdbPage } from './pages/admin/AdminPpdbPage';
-import { AdminBkkPage } from './pages/admin/AdminBkkPage';
-import { AdminDownloadsPage } from './pages/admin/AdminDownloadsPage';
+// Lazy-loaded Public Pages (Route-based Code Splitting for faster LCP)
+const ProfilPage = lazy(() => import('./pages/public/ProfilPage').then((m) => ({ default: m.ProfilPage })));
+const ProgramsPage = lazy(() => import('./pages/public/ProgramsPage').then((m) => ({ default: m.ProgramsPage })));
+const ProgramDetailPage = lazy(() => import('./pages/public/ProgramDetailPage').then((m) => ({ default: m.ProgramDetailPage })));
+const NewsPage = lazy(() => import('./pages/public/NewsPage').then((m) => ({ default: m.NewsPage })));
+const NewsDetailPage = lazy(() => import('./pages/public/NewsDetailPage').then((m) => ({ default: m.NewsDetailPage })));
+const EventsPage = lazy(() => import('./pages/public/EventsPage').then((m) => ({ default: m.EventsPage })));
+const AnnouncementsPage = lazy(() => import('./pages/public/AnnouncementsPage').then((m) => ({ default: m.AnnouncementsPage })));
+const AchievementsPage = lazy(() => import('./pages/public/AchievementsPage').then((m) => ({ default: m.AchievementsPage })));
+const TeachersPage = lazy(() => import('./pages/public/TeachersPage').then((m) => ({ default: m.TeachersPage })));
+const FacilitiesPage = lazy(() => import('./pages/public/FacilitiesPage').then((m) => ({ default: m.FacilitiesPage })));
+const GalleriesPage = lazy(() => import('./pages/public/GalleriesPage').then((m) => ({ default: m.GalleriesPage })));
+const GalleryDetailPage = lazy(() => import('./pages/public/GalleryDetailPage').then((m) => ({ default: m.GalleryDetailPage })));
+const ContactPage = lazy(() => import('./pages/public/ContactPage').then((m) => ({ default: m.ContactPage })));
+const NotFoundPage = lazy(() => import('./pages/public/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+const PpdbPage = lazy(() => import('./pages/public/PpdbPage').then((m) => ({ default: m.PpdbPage })));
+const BkkPage = lazy(() => import('./pages/public/BkkPage').then((m) => ({ default: m.BkkPage })));
+const DownloadsPage = lazy(() => import('./pages/public/DownloadsPage').then((m) => ({ default: m.DownloadsPage })));
+
+// Lazy-loaded Admin Layout & Pages (excluded from public initial bundle)
+const AdminLayout = lazy(() => import('./layouts/AdminLayout').then((m) => ({ default: m.AdminLayout })));
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })));
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage })));
+const AdminNewsListPage = lazy(() => import('./pages/admin/AdminNewsListPage').then((m) => ({ default: m.AdminNewsListPage })));
+const AdminNewsEditorPage = lazy(() => import('./pages/admin/AdminNewsEditorPage').then((m) => ({ default: m.AdminNewsEditorPage })));
+const AdminEventsPage = lazy(() => import('./pages/admin/AdminEventsPage').then((m) => ({ default: m.AdminEventsPage })));
+const AdminAnnouncementsPage = lazy(() => import('./pages/admin/AdminAnnouncementsPage').then((m) => ({ default: m.AdminAnnouncementsPage })));
+const AdminAchievementsPage = lazy(() => import('./pages/admin/AdminAchievementsPage').then((m) => ({ default: m.AdminAchievementsPage })));
+const AdminProgramsPage = lazy(() => import('./pages/admin/AdminProgramsPage').then((m) => ({ default: m.AdminProgramsPage })));
+const AdminTeachersPage = lazy(() => import('./pages/admin/AdminTeachersPage').then((m) => ({ default: m.AdminTeachersPage })));
+const AdminFacilitiesPage = lazy(() => import('./pages/admin/AdminFacilitiesPage').then((m) => ({ default: m.AdminFacilitiesPage })));
+const AdminGalleriesPage = lazy(() => import('./pages/admin/AdminGalleriesPage').then((m) => ({ default: m.AdminGalleriesPage })));
+const AdminMediaPage = lazy(() => import('./pages/admin/AdminMediaPage').then((m) => ({ default: m.AdminMediaPage })));
+const AdminPagesEditorPage = lazy(() => import('./pages/admin/AdminPagesEditorPage').then((m) => ({ default: m.AdminPagesEditorPage })));
+const AdminHomepageEditorPage = lazy(() => import('./pages/admin/AdminHomepageEditorPage').then((m) => ({ default: m.AdminHomepageEditorPage })));
+const AdminContactsPage = lazy(() => import('./pages/admin/AdminContactsPage').then((m) => ({ default: m.AdminContactsPage })));
+const AdminUsersPage = lazy(() => import('./pages/admin/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })));
+const AdminAuditLogsPage = lazy(() => import('./pages/admin/AdminAuditLogsPage').then((m) => ({ default: m.AdminAuditLogsPage })));
+const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage })));
+const AdminPpdbPage = lazy(() => import('./pages/admin/AdminPpdbPage').then((m) => ({ default: m.AdminPpdbPage })));
+const AdminBkkPage = lazy(() => import('./pages/admin/AdminBkkPage').then((m) => ({ default: m.AdminBkkPage })));
+const AdminDownloadsPage = lazy(() => import('./pages/admin/AdminDownloadsPage').then((m) => ({ default: m.AdminDownloadsPage })));
+
+const PageLoader: React.FC = () => (
+  <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="w-8 h-8 rounded-full border-2 border-forest-800 border-t-transparent animate-spin" />
+  </div>
+);
 
 export const App: React.FC = () => {
   return (
     <>
       <SeoManager />
+      <Suspense fallback={<PageLoader />}>
       <Routes>
       {/* ------------------------------------------------------------- */}
       {/* PUBLIC WEBSITE ROUTES */}
@@ -126,6 +133,7 @@ export const App: React.FC = () => {
         <Route path="settings" element={<AdminSettingsPage />} />
       </Route>
       </Routes>
+      </Suspense>
     </>
   );
 };

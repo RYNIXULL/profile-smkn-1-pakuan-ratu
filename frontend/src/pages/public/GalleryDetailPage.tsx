@@ -131,6 +131,8 @@ export const GalleryDetailPage: React.FC = () => {
                   </div>
                 ) : (
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={item.media.url}
                     alt={item.caption || gallery.title}
                     className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
@@ -182,6 +184,8 @@ export const GalleryDetailPage: React.FC = () => {
               />
             ) : (
               <img
+                loading="lazy"
+                decoding="async"
                 src={selectedMedia.url}
                 alt={selectedMedia.caption || 'Foto Galeri'}
                 className="max-h-[75vh] w-auto object-contain rounded-2xl shadow-2xl"

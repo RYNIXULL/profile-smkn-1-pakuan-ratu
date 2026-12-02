@@ -22,6 +22,8 @@ import { Skeleton, SkeletonPageHeader } from '../../components/ui/Skeleton';
 const programIcons: Record<string, React.ReactNode> = {
   pertanian: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/pertanian.webp"
       alt="Logo Jurusan ATPH"
       className="w-12 h-12 object-contain"
@@ -29,6 +31,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   peternakan: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/peternakan.webp"
       alt="Logo Jurusan Peternakan"
       className="w-12 h-12 object-contain"
@@ -36,6 +40,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   'akuntansi-bisnis-digital': (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/akuntansi.webp"
       alt="Logo Jurusan Akuntansi"
       className="w-12 h-12 object-contain"
@@ -43,6 +49,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   dkv: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/dkv.webp"
       alt="Logo Jurusan DKV"
       className="w-12 h-12 object-contain"
@@ -50,6 +58,8 @@ const programIcons: Record<string, React.ReactNode> = {
   ),
   tbsm: (
     <img
+      loading="lazy"
+      decoding="async"
       src="/images/logo-jurusan/tbsm.webp"
       alt="Logo Jurusan TBSM"
       className="w-12 h-12 object-contain"
@@ -134,6 +144,8 @@ export const ProgramDetailPage: React.FC = () => {
       <div className="relative rounded-3xl overflow-hidden bg-forest-900 text-white p-8 sm:p-14 shadow-xl">
         <div className="absolute inset-0 z-0">
           <img
+            loading="lazy"
+            decoding="async"
             src={program.imageUrl || programImages[program.slug] || '/images/campus.webp'}
             alt={program.name}
             className="w-full h-full object-cover opacity-25 scale-105"
@@ -243,6 +255,8 @@ export const ProgramDetailPage: React.FC = () => {
               >
                 <div className="w-16 h-16 rounded-xl bg-forest-100 overflow-hidden flex-shrink-0">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={
                       tch.photoUrl ||
                       '/images/kepsek.webp'

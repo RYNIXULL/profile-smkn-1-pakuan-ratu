@@ -83,6 +83,8 @@ export const TeachersPage: React.FC = () => {
             >
               <div className="w-28 h-28 rounded-2xl overflow-hidden bg-forest-100 shadow-inner flex-shrink-0">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={
                     item.photoUrl ||
                     '/images/kepsek.webp'

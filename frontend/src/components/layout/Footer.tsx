@@ -27,6 +27,8 @@ export const Footer: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-white/10 p-1 flex items-center justify-center flex-shrink-0">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src="/images/logo/logo-sekolah.webp"
                   alt="Logo SMKN 1 Pakuan Ratu"
                   className="w-full h-full object-contain"
@@ -83,31 +85,31 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-cream-300/80">
               <li>
                 <Link to="/program-keahlian/pertanian" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <img src="/images/logo-jurusan/pertanian.webp" alt="Logo Pertanian" className="w-4 h-4 object-contain" />
+                  <img loading="lazy" decoding="async" src="/images/logo-jurusan/pertanian.webp" alt="Logo Pertanian" className="w-4 h-4 object-contain" />
                   <span>Agribisnis Tanaman (Pertanian)</span>
                 </Link>
               </li>
               <li>
                 <Link to="/program-keahlian/peternakan" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <img src="/images/logo-jurusan/peternakan.webp" alt="Logo Peternakan" className="w-4 h-4 object-contain" />
+                  <img loading="lazy" decoding="async" src="/images/logo-jurusan/peternakan.webp" alt="Logo Peternakan" className="w-4 h-4 object-contain" />
                   <span>Agribisnis Ternak (Peternakan)</span>
                 </Link>
               </li>
               <li>
                 <Link to="/program-keahlian/akuntansi-bisnis-digital" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <img src="/images/logo-jurusan/akuntansi.webp" alt="Logo Akuntansi" className="w-4 h-4 object-contain" />
+                  <img loading="lazy" decoding="async" src="/images/logo-jurusan/akuntansi.webp" alt="Logo Akuntansi" className="w-4 h-4 object-contain" />
                   <span>Akuntansi &amp; Bisnis Digital</span>
                 </Link>
               </li>
               <li>
                 <Link to="/program-keahlian/dkv" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <img src="/images/logo-jurusan/dkv.webp" alt="Logo DKV" className="w-4 h-4 object-contain" />
+                  <img loading="lazy" decoding="async" src="/images/logo-jurusan/dkv.webp" alt="Logo DKV" className="w-4 h-4 object-contain" />
                   <span>Desain Komunikasi Visual (DKV)</span>
                 </Link>
               </li>
               <li>
                 <Link to="/program-keahlian/tbsm" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <img src="/images/logo-jurusan/tbsm.webp" alt="Logo TBSM" className="w-4 h-4 object-contain" />
+                  <img loading="lazy" decoding="async" src="/images/logo-jurusan/tbsm.webp" alt="Logo TBSM" className="w-4 h-4 object-contain" />
                   <span>Teknik Sepeda Motor (TBSM)</span>
                 </Link>
               </li>
