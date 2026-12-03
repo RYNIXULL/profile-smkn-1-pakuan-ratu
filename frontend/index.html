@@ -56,10 +56,12 @@
     <!-- Preload LCP Hero Image -->
     <link rel="preload" as="image" href="/images/hero_school.webp" fetchpriority="high" />
 
-    <!-- Google Fonts: Plus Jakarta Sans & DM Serif Display -->
+    <!-- Google Fonts: Plus Jakarta Sans & DM Serif Display (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" /></noscript>
   </head>
   <body class="bg-cream-100 text-gray-800 font-sans antialiased selection:bg-forest-800 selection:text-white min-h-screen">
     <div id="root"></div>
