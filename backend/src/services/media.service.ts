@@ -1,6 +1,6 @@
 import { prisma } from '../config/database';
 import { logAudit } from './audit.service';
-import { deleteObject } from './storage.service';
+import { deleteObject, listStoredObjects } from './storage.service';
 
 export async function getAdminMedia(params?: {
   page?: number;
@@ -101,4 +101,82 @@ export async function deleteMediaRecord(id: string, userId: string, ipAddress?: 
     ipAddress,
     userAgent,
   });
+}
+
+function guessMimeType(filename: string): string {
+  const ext = filename.toLowerCase().split('.').pop();
+  switch (ext) {
+    case 'webp':
+      return 'image/webp';
+    case 'jpg':
+    case 'jpeg':
+      return 'image/jpeg';
+    case 'png':
+      return 'image/png';
+    case 'gif':
+      return 'image/gif';
+    case 'svg':
+      return 'image/svg+xml';
+    case 'pdf':
+      return 'application/pdf';
+    default:
+      return 'application/octet-stream';
+  }
+}
+
+export async function syncMediaFromStorage(
+  userId?: string,
+  ipAddress?: string,
+  userAgent?: string
+) {
+  const storedObjects = await listStoredObjects('uploads/');
+  const existingMedia = await prisma.media.findMany({
+    select: { url: true, path: true, filename: true },
+  });
+
+  const existingUrls = new Set(existingMedia.map((m) => m.url));
+  const existingPaths = new Set(existingMedia.map((m) => m.path));
+  const existingFilenames = new Set(existingMedia.map((m) => m.filename));
+
+  const toInsert = storedObjects
+    .filter((obj) => {
+      if (existingUrls.has(obj.publicUrl) || existingPaths.has(obj.storagePath) || existingFilenames.has(obj.filename)) {
+        return false;
+      }
+      return /\.(webp|jpe?g|png|gif|svg)$/i.test(obj.filename);
+    })
+    .map((obj) => ({
+      filename: obj.filename,
+      originalName: obj.filename,
+      path: obj.storagePath,
+      url: obj.publicUrl,
+      mimeType: guessMimeType(obj.filename),
+      sizeBytes: obj.sizeBytes,
+      uploaderId: userId || null,
+    }));
+
+  if (toInsert.length > 0) {
+    await prisma.media.createMany({
+      data: toInsert,
+      skipDuplicates: true,
+    });
+  }
+
+  await logAudit({
+    userId,
+    action: 'SYNC',
+    resource: 'media',
+    details: {
+      syncedCount: toInsert.length,
+      totalInStorage: storedObjects.length,
+    },
+    ipAddress,
+    userAgent,
+  });
+
+  return {
+    syncedCount: toInsert.length,
+    skippedCount: storedObjects.length - toInsert.length,
+    totalInStorage: storedObjects.length,
+  };
 }

@@ -10,6 +10,7 @@ import {
   Image as ImageIcon,
   Check,
   Loader2,
+  RefreshCw,
 } from 'lucide-react';
 import { Modal } from '../../components/ui/Modal';
 import { toast } from '../../stores/toastStore';
@@ -62,6 +63,21 @@ export const AdminMediaPage: React.FC = () => {
     },
   });
 
+  const syncMutation = useMutation({
+    mutationFn: () => api.post<{ syncedCount: number; skippedCount: number; totalInStorage: number }>('/admin/media/sync', {}),
+    onSuccess: (res) => {
+      queryClient.invalidateQueries({ queryKey: ['adminMediaList'] });
+      if (res.syncedCount > 0) {
+        toast.success(`${res.syncedCount} foto dari penyimpanan berhasil disinkronkan ke Media Library.`);
+      } else {
+        toast.info('Semua foto di penyimpanan sudah tercatat di Media Library.');
+      }
+    },
+    onError: (err: any) => {
+      toast.error(err.message || 'Gagal menyinkronkan media dari penyimpanan.');
+    },
+  });
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       const formData = new FormData();
@@ -98,7 +114,18 @@ export const AdminMediaPage: React.FC = () => {
           </p>
         </div>
 
-        <div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => syncMutation.mutate()}
+            disabled={syncMutation.isPending}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-gray-200 hover:bg-slate-50 text-gray-700 text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
+            title="Impor foto yang sudah ada di penyimpanan (Backblaze B2 / uploads) ke Media Library"
+          >
+            <RefreshCw className={`w-4 h-4 ${syncMutation.isPending ? 'animate-spin text-forest-700' : ''}`} />
+            <span>{syncMutation.isPending ? 'Menyinkronkan...' : 'Sinkronkan Media'}</span>
+          </button>
+
           <input
             type="file"
             multiple

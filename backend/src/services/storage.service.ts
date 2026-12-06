@@ -7,6 +7,7 @@ import {
   PutObjectCommand,
   DeleteObjectCommand,
   GetObjectCommand,
+  ListObjectsV2Command,
 } from '@aws-sdk/client-s3';
 import { config } from '../config';
 
@@ -146,4 +147,75 @@ export async function deleteObject(storagePath: string): Promise<void> {
       console.warn('Gagal menghapus file fisik:', err);
     }
   }
+}
+
+export interface StoredObjectInfo {
+  key: string;
+  filename: string;
+  storagePath: string;
+  publicUrl: string;
+  sizeBytes: number;
+  lastModified?: Date;
+}
+
+export async function listStoredObjects(prefix = 'uploads/'): Promise<StoredObjectInfo[]> {
+  if (config.storage.driver === 's3') {
+    const client = getS3Client();
+    const { bucket, publicUrl, privateBucket } = config.storage.s3;
+    const objects: StoredObjectInfo[] = [];
+    let continuationToken: string | undefined;
+
+    do {
+      const response = await client.send(
+        new ListObjectsV2Command({
+          Bucket: bucket,
+          Prefix: prefix,
+          ContinuationToken: continuationToken,
+        })
+      );
+
+      for (const item of response.Contents || []) {
+        if (!item.Key || item.Key.endsWith('/')) continue;
+        const normalizedKey = item.Key.replace(/^\/+/, '');
+        const resolvedUrl =
+          !privateBucket && publicUrl
+            ? `${publicUrl}/${normalizedKey}`
+            : `/${normalizedKey}`;
+
+        objects.push({
+          key: normalizedKey,
+          filename: path.basename(normalizedKey),
+          storagePath: `s3://${bucket}/${normalizedKey}`,
+          publicUrl: resolvedUrl,
+          sizeBytes: item.Size || 0,
+          lastModified: item.LastModified,
+        });
+      }
+
+      continuationToken = response.IsTruncated ? response.NextContinuationToken : undefined;
+    } while (continuationToken);
+
+    return objects;
+  }
+
+  // Local filesystem fallback
+  if (!fs.existsSync(config.upload.uploadDir)) return [];
+  const files = await fs.promises.readdir(config.upload.uploadDir);
+  const objects: StoredObjectInfo[] = [];
+
+  for (const file of files) {
+    const fullPath = path.join(config.upload.uploadDir, file);
+    const stat = await fs.promises.stat(fullPath);
+    if (!stat.isFile()) continue;
+    objects.push({
+      key: `uploads/${file}`,
+      filename: file,
+      storagePath: fullPath,
+      publicUrl: `/uploads/${file}`,
+      sizeBytes: stat.size,
+      lastModified: stat.mtime,
+    });
+  }
+
+  return objects;
 }

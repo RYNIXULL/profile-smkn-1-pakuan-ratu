@@ -68,6 +68,7 @@ import {
   getAdminMedia,
   saveMediaRecord,
   deleteMediaRecord,
+  syncMediaFromStorage,
 } from '../services/media.service';
 import { getAdminPages, updatePage } from '../services/page.service';
 import { getAdminHomepageSections, updateHomepageSection } from '../services/homepage.service';
@@ -269,6 +270,22 @@ adminRouter.post(
     }
   }
 );
+
+adminRouter.post('/media/sync', requireAdminOrHumas, async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const { ipAddress, userAgent } = getClientMeta(req);
+    const result = await syncMediaFromStorage(req.user?.userId, ipAddress, userAgent);
+    apiSuccess(
+      res,
+      result,
+      result.syncedCount > 0
+        ? `${result.syncedCount} file media berhasil disinkronkan dari penyimpanan.`
+        : 'Semua file media di penyimpanan sudah tersinkronisasi.'
+    );
+  } catch (error: any) {
+    apiError(res, error.message || 'Gagal menyinkronkan media.', 'SYNC_MEDIA_FAILED', null, 500);
+  }
+});
 
 adminRouter.delete('/media/:id', requireAdminOrHumas, async (req: AuthenticatedRequest, res: Response) => {
   try {
