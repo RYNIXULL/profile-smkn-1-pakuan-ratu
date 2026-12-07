@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
@@ -6,15 +6,6 @@ import { GalleryItem } from '../../types';
 import { Image as ImageIcon, Video, ArrowRight, Layers, Film } from 'lucide-react';
 import { formatDate } from '../../lib/utils';
 import { SkeletonNewsGrid } from '../../components/ui/Skeleton';
-
-const CATEGORIES = [
-  'Semua',
-  'Ekstrakurikuler',
-  'Kejuruan & Praktik',
-  'Video Dokumentasi',
-  'Program Unggulan',
-  'Fasilitas Sekolah',
-];
 
 export const GalleriesPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('Semua');
@@ -24,9 +15,20 @@ export const GalleriesPage: React.FC = () => {
     queryFn: () => api.get('/public/galleries'),
   });
 
+  const categories = useMemo(() => {
+    const unique = Array.from(
+      new Set(
+        (galleries || [])
+          .map((album) => album.category?.trim())
+          .filter((cat): cat is string => Boolean(cat))
+      )
+    );
+    return ['Semua', ...unique];
+  }, [galleries]);
+
   const filteredGalleries = galleries?.filter((album) => {
     if (activeCategory === 'Semua') return true;
-    return album.category === activeCategory;
+    return album.category?.trim() === activeCategory;
   });
 
   return (
@@ -47,7 +49,7 @@ export const GalleriesPage: React.FC = () => {
 
       {/* Filter Tabs Glassmorphism */}
       <div className="flex items-center justify-center gap-2 flex-wrap p-2 rounded-2xl bg-white/40 backdrop-blur-md border border-white/40 shadow-sm max-w-4xl mx-auto">
-        {CATEGORIES.map((cat) => {
+        {categories.map((cat) => {
           const isActive = activeCategory === cat;
           return (
             <button
