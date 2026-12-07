@@ -1,4 +1,5 @@
 import React from 'react';
+import DOMPurify from 'dompurify';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { AnnouncementItem } from '../../types';
@@ -62,9 +63,10 @@ export const AnnouncementsPage: React.FC = () => {
                 {item.title}
               </h2>
 
-              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 whitespace-pre-line">
-                {item.content}
-              </p>
+              <div
+                className="prose prose-sm max-w-none text-xs sm:text-sm text-gray-700 leading-relaxed mt-3 whitespace-pre-line"
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.content) }}
+              />
 
               {item.attachment && (
                 <div className="mt-4 pt-4 border-t border-gray-100">

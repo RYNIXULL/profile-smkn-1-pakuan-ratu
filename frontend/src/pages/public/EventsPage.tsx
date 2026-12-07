@@ -1,4 +1,5 @@
 import React from 'react';
+import DOMPurify from 'dompurify';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { EventItem } from '../../types';
@@ -73,9 +74,10 @@ export const EventsPage: React.FC = () => {
                     <span>{ev.location}</span>
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pt-2">
-                  {ev.description}
-                </p>
+                <div
+                  className="prose prose-sm max-w-none text-xs sm:text-sm text-gray-600 leading-relaxed pt-2"
+                  dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(ev.description) }}
+                />
               </div>
             </div>
           ))}

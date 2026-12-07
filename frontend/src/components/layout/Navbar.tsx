@@ -17,6 +17,7 @@ import {
   ArrowRight,
   ShieldCheck,
   Download,
+  Image as ImageIcon,
 } from 'lucide-react';
 
 type ActiveDropdown = 'profil' | 'program' | 'kabar' | 'layanan' | null;
@@ -466,6 +467,23 @@ export const Navbar: React.FC = () => {
                     </div>
                   </div>
                 </Link>
+
+                <Link
+                  to="/galeri"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#DCECE3]/40 text-gray-700 hover:text-[#164B3A] transition-colors group"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#164B3A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#DCECE3] transition-colors">
+                    <ImageIcon className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-gray-900 group-hover:text-[#164B3A]">
+                      Galeri &amp; Dokumentasi
+                    </div>
+                    <div className="text-[10px] text-gray-500">
+                      Album foto kegiatan &amp; praktik sekolah
+                    </div>
+                  </div>
+                </Link>
               </div>
             </div>
           </div>
@@ -778,6 +796,13 @@ export const Navbar: React.FC = () => {
                   >
                     <Award className="w-3.5 h-3.5 text-gray-500" />
                     <span>Prestasi</span>
+                  </Link>
+                  <Link
+                    to="/galeri"
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[#DCECE3]/40 text-gray-700"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Galeri &amp; Dokumentasi</span>
                   </Link>
                 </div>
               )}

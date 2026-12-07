@@ -5,6 +5,7 @@ import { ProgramItem } from '../../types';
 import { Edit, BookOpen, Loader2 } from 'lucide-react';
 import { Modal } from '../../components/ui/Modal';
 import { toast } from '../../stores/toastStore';
+import { RichTextEditor } from '../../components/ui/RichTextEditor';
 import { ImageUploadInput } from '../../components/ui/ImageUploadInput';
 
 export const AdminProgramsPage: React.FC = () => {
@@ -143,12 +144,14 @@ export const AdminProgramsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Deskripsi Lengkap & Detail</label>
-            <textarea
-              rows={5}
+            <label className="block text-xs font-semibold text-gray-700 mb-1.5">Deskripsi Lengkap &amp; Detail</label>
+            <RichTextEditor
               value={fullDesc}
-              onChange={(e) => setFullDesc(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-forest-700"
+              onChange={setFullDesc}
+              placeholder="Tuliskan profil lengkap kompetensi keahlian di sini..."
+              minHeight="220px"
+              allowImageUpload={true}
+              allowHtmlMode={false}
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">

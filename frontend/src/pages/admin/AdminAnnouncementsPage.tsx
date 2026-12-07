@@ -6,6 +6,7 @@ import { Plus, Edit, Trash2, Bell, AlertCircle, Loader2 } from 'lucide-react';
 import { formatDate } from '../../lib/utils';
 import { Modal } from '../../components/ui/Modal';
 import { toast } from '../../stores/toastStore';
+import { RichTextEditor } from '../../components/ui/RichTextEditor';
 
 export const AdminAnnouncementsPage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -175,13 +176,14 @@ export const AdminAnnouncementsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Isi Pengumuman *</label>
-            <textarea
-              required
-              rows={5}
+            <label className="block text-xs font-semibold text-gray-700 mb-1.5">Isi Pengumuman *</label>
+            <RichTextEditor
               value={content}
-              onChange={(e) => setContent(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-forest-700"
+              onChange={setContent}
+              placeholder="Tuliskan detail pengumuman sekolah di sini..."
+              minHeight="200px"
+              allowImageUpload={true}
+              allowHtmlMode={false}
             />
           </div>
           <div className="flex items-center gap-6 pt-2">
