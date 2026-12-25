@@ -1,12 +1,11 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { Wrench } from 'lucide-react';
+import { api } from './lib/api';
 import { SeoManager } from './components/common/SeoManager';
 import { PublicLayout } from './layouts/PublicLayout';
 import { HomePage } from './pages/public/HomePage';
-
-// Set true untuk mematikan sementara halaman publik (CMS /admin tetap aktif)
-const MAINTENANCE_MODE = true;
 
 // Lazy-loaded Public Pages (Route-based Code Splitting for faster LCP)
 const ProfilPage = lazy(() => import('./pages/public/ProfilPage').then((m) => ({ default: m.ProfilPage })));
@@ -57,7 +56,7 @@ const PageLoader: React.FC = () => (
   </div>
 );
 
-const MaintenancePage: React.FC = () => (
+const MaintenancePage: React.FC<{ message?: string }> = ({ message }) => (
   <div className="min-h-screen bg-gradient-to-br from-forest-950 via-forest-900 to-emerald-950 flex items-center justify-center p-6">
     <div className="max-w-lg w-full p-8 sm:p-10 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl text-center space-y-6">
       <div className="w-20 h-20 mx-auto rounded-2xl bg-white/95 p-2.5 shadow-md flex items-center justify-center">
@@ -76,7 +75,8 @@ const MaintenancePage: React.FC = () => (
           Website Sedang Dalam Pembaruan
         </h1>
         <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
-          Portal resmi SMK Negeri 1 Pakuan Ratu sedang dalam tahap pemeliharaan dan pembaruan konten oleh tim pengelola sekolah. Silakan kunjungi kembali beberapa saat lagi.
+          {message ||
+            'Portal resmi SMK Negeri 1 Pakuan Ratu sedang dalam tahap pemeliharaan dan pembaruan konten oleh tim pengelola sekolah. Silakan kunjungi kembali beberapa saat lagi.'}
         </p>
       </div>
       <div className="pt-4 border-t border-white/10 text-[11px] text-emerald-200/70">
@@ -87,6 +87,15 @@ const MaintenancePage: React.FC = () => (
 );
 
 export const App: React.FC = () => {
+  const { data: publicSettings } = useQuery<Record<string, string>>({
+    queryKey: ['publicSettings'],
+    queryFn: () => api.get('/public/settings'),
+    staleTime: 30_000,
+  });
+
+  const isMaintenanceMode = publicSettings?.maintenance_mode === 'true';
+  const maintenanceMessage = publicSettings?.maintenance_message;
+
   return (
     <>
       <SeoManager />
@@ -95,22 +104,22 @@ export const App: React.FC = () => {
       {/* ------------------------------------------------------------- */}
       {/* PUBLIC WEBSITE ROUTES */}
       {/* ------------------------------------------------------------- */}
-      {MAINTENANCE_MODE ? (
+      {isMaintenanceMode ? (
         <>
-          <Route path="/" element={<MaintenancePage />} />
-          <Route path="/profil/*" element={<MaintenancePage />} />
-          <Route path="/program-keahlian/*" element={<MaintenancePage />} />
-          <Route path="/berita/*" element={<MaintenancePage />} />
-          <Route path="/agenda" element={<MaintenancePage />} />
-          <Route path="/pengumuman" element={<MaintenancePage />} />
-          <Route path="/prestasi" element={<MaintenancePage />} />
-          <Route path="/guru" element={<MaintenancePage />} />
-          <Route path="/fasilitas" element={<MaintenancePage />} />
-          <Route path="/galeri/*" element={<MaintenancePage />} />
-          <Route path="/ppdb" element={<MaintenancePage />} />
-          <Route path="/bkk" element={<MaintenancePage />} />
-          <Route path="/unduhan" element={<MaintenancePage />} />
-          <Route path="/kontak" element={<MaintenancePage />} />
+          <Route path="/" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/profil/*" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/program-keahlian/*" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/berita/*" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/agenda" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/pengumuman" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/prestasi" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/guru" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/fasilitas" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/galeri/*" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/ppdb" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/bkk" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/unduhan" element={<MaintenancePage message={maintenanceMessage} />} />
+          <Route path="/kontak" element={<MaintenancePage message={maintenanceMessage} />} />
         </>
       ) : (
       <Route element={<PublicLayout />}>
