@@ -1,8 +1,12 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { Wrench } from 'lucide-react';
 import { SeoManager } from './components/common/SeoManager';
 import { PublicLayout } from './layouts/PublicLayout';
 import { HomePage } from './pages/public/HomePage';
+
+// Set true untuk mematikan sementara halaman publik (CMS /admin tetap aktif)
+const MAINTENANCE_MODE = true;
 
 // Lazy-loaded Public Pages (Route-based Code Splitting for faster LCP)
 const ProfilPage = lazy(() => import('./pages/public/ProfilPage').then((m) => ({ default: m.ProfilPage })));
@@ -53,6 +57,35 @@ const PageLoader: React.FC = () => (
   </div>
 );
 
+const MaintenancePage: React.FC = () => (
+  <div className="min-h-screen bg-gradient-to-br from-forest-950 via-forest-900 to-emerald-950 flex items-center justify-center p-6">
+    <div className="max-w-lg w-full p-8 sm:p-10 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl text-center space-y-6">
+      <div className="w-20 h-20 mx-auto rounded-2xl bg-white/95 p-2.5 shadow-md flex items-center justify-center">
+        <img
+          src="/images/logo/logo-sekolah.webp"
+          alt="Logo SMKN 1 Pakuan Ratu"
+          className="w-full h-full object-contain"
+        />
+      </div>
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">
+        <Wrench className="w-3.5 h-3.5" />
+        <span>Mode Pemeliharaan Sementara</span>
+      </div>
+      <div className="space-y-2">
+        <h1 className="editorial-title text-2xl sm:text-3xl font-bold text-white">
+          Website Sedang Dalam Pembaruan
+        </h1>
+        <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+          Portal resmi SMK Negeri 1 Pakuan Ratu sedang dalam tahap pemeliharaan dan pembaruan konten oleh tim pengelola sekolah. Silakan kunjungi kembali beberapa saat lagi.
+        </p>
+      </div>
+      <div className="pt-4 border-t border-white/10 text-[11px] text-emerald-200/70">
+        SMK Negeri 1 Pakuan Ratu • Kabupaten Way Kanan, Lampung
+      </div>
+    </div>
+  </div>
+);
+
 export const App: React.FC = () => {
   return (
     <>
@@ -62,6 +95,24 @@ export const App: React.FC = () => {
       {/* ------------------------------------------------------------- */}
       {/* PUBLIC WEBSITE ROUTES */}
       {/* ------------------------------------------------------------- */}
+      {MAINTENANCE_MODE ? (
+        <>
+          <Route path="/" element={<MaintenancePage />} />
+          <Route path="/profil/*" element={<MaintenancePage />} />
+          <Route path="/program-keahlian/*" element={<MaintenancePage />} />
+          <Route path="/berita/*" element={<MaintenancePage />} />
+          <Route path="/agenda" element={<MaintenancePage />} />
+          <Route path="/pengumuman" element={<MaintenancePage />} />
+          <Route path="/prestasi" element={<MaintenancePage />} />
+          <Route path="/guru" element={<MaintenancePage />} />
+          <Route path="/fasilitas" element={<MaintenancePage />} />
+          <Route path="/galeri/*" element={<MaintenancePage />} />
+          <Route path="/ppdb" element={<MaintenancePage />} />
+          <Route path="/bkk" element={<MaintenancePage />} />
+          <Route path="/unduhan" element={<MaintenancePage />} />
+          <Route path="/kontak" element={<MaintenancePage />} />
+        </>
+      ) : (
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         
@@ -103,6 +154,7 @@ export const App: React.FC = () => {
         {/* Fallback 404 */}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
+      )}
 
       {/* ------------------------------------------------------------- */}
       {/* ADMIN CMS ROUTES */}
