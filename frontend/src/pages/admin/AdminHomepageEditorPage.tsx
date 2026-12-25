@@ -12,6 +12,8 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  BarChart3,
+  Compass,
 } from 'lucide-react';
 import { toast } from '../../stores/toastStore';
 import { ImageUploadInput } from '../../components/ui/ImageUploadInput';
@@ -24,6 +26,21 @@ const BANNER_PRESETS = [
   { label: 'Laboratorium Akuntansi', url: '/images/akuntansi.webp' },
   { label: 'Studio Kreatif DKV', url: '/images/dkv.webp' },
   { label: 'Bengkel Servis TBSM', url: '/images/tbsm.webp' },
+];
+
+const DEFAULT_STATS = [
+  { value: '750+', label: 'Siswa Berprestasi', desc: 'Generasi muda vokasi tangguh' },
+  { value: '5', label: 'Program Keahlian', desc: 'Sesuai kebutuhan masa depan' },
+  { value: '45+', label: 'Mitra Industri (DUDI)', desc: 'Kemitraan magang & kerja' },
+  { value: '88%', label: 'Serapan Kerja & Usaha', desc: 'Bekerja, Melanjutkan, Wirausaha' },
+];
+
+const DEFAULT_JOURNEY_STEPS = [
+  { step: '01', title: 'Belajar', desc: 'Penguatan pondasi teori, karakter luhur, dan pemahaman kejuruan.' },
+  { step: '02', title: 'Praktik', desc: 'Asah keterampilan nyata di bengkel, laboratorium komputer, dan lahan pertanian modern.' },
+  { step: '03', title: 'Berkarya', desc: 'Menciptakan prototipe, produk bernilai jual, dan solusi kreatif.' },
+  { step: '04', title: 'Berwirausaha', desc: 'Mengelola pemasaran digital, analisa pasar, dan unit Teaching Factory.' },
+  { step: '05', title: 'Dunia Kerja', desc: 'Terserap di industri mitra atau merintis usaha mandiri dengan keahlian teruji.' },
 ];
 
 export const AdminHomepageEditorPage: React.FC = () => {
@@ -48,6 +65,17 @@ export const AdminHomepageEditorPage: React.FC = () => {
   const [primaryCtaLink, setPrimaryCtaLink] = useState('#identitas-sekolah');
   const [secondaryCtaText, setSecondaryCtaText] = useState('5 Program Keahlian');
   const [secondaryCtaLink, setSecondaryCtaLink] = useState('/program-keahlian');
+
+  // Stats section states
+  const [statsItems, setStatsItems] = useState(DEFAULT_STATS);
+
+  // Journey ("Perjalanan Siswa") section states
+  const [journeyBadge, setJourneyBadge] = useState('Perjalanan Siswa');
+  const [journeyTitle, setJourneyTitle] = useState('Dari Akar Menuju Masa Depan');
+  const [journeySubtitle, setJourneySubtitle] = useState(
+    'Alur pembelajaran transformatif membimbing siswa dari pengetahuan dasar hingga siap menjadi pionir industri dan wirausahawan mandiri.'
+  );
+  const [journeySteps, setJourneySteps] = useState(DEFAULT_JOURNEY_STEPS);
 
   useEffect(() => {
     if (sections) {
@@ -83,6 +111,35 @@ export const AdminHomepageEditorPage: React.FC = () => {
           }
         }
       }
+
+      const stats = sections.find((s) => s.sectionKey === 'stats');
+      if (stats?.content) {
+        try {
+          const parsed = JSON.parse(stats.content);
+          if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+            setStatsItems(parsed.items);
+          }
+        } catch {
+          // ignore JSON parse error
+        }
+      }
+
+      const journey = sections.find((s) => s.sectionKey === 'journey');
+      if (journey) {
+        if (journey.title) setJourneyTitle(journey.title);
+        if (journey.subtitle) setJourneySubtitle(journey.subtitle);
+        if (journey.content) {
+          try {
+            const parsed = JSON.parse(journey.content);
+            if (parsed.badge) setJourneyBadge(parsed.badge);
+            if (Array.isArray(parsed.steps) && parsed.steps.length > 0) {
+              setJourneySteps(parsed.steps);
+            }
+          } catch {
+            // ignore JSON parse error
+          }
+        }
+      }
     }
   }, [sections]);
 
@@ -109,6 +166,44 @@ export const AdminHomepageEditorPage: React.FC = () => {
     },
     onError: (err: any) => {
       toast.error(err.message || 'Gagal menyimpan seksi hero.');
+    },
+  });
+
+  const saveStatsMutation = useMutation({
+    mutationFn: () =>
+      api.put('/admin/homepage/stats', {
+        title: 'Statistik Sekolah',
+        subtitle: null,
+        content: JSON.stringify({ items: statsItems }),
+        isVisible: true,
+        orderIndex: 2,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['adminHomepageSections'] });
+      queryClient.invalidateQueries({ queryKey: ['homepageSections'] });
+      toast.success('Statistik sekolah di beranda berhasil diperbarui.');
+    },
+    onError: (err: any) => {
+      toast.error(err.message || 'Gagal menyimpan statistik sekolah.');
+    },
+  });
+
+  const saveJourneyMutation = useMutation({
+    mutationFn: () =>
+      api.put('/admin/homepage/journey', {
+        title: journeyTitle,
+        subtitle: journeySubtitle,
+        content: JSON.stringify({ badge: journeyBadge, steps: journeySteps }),
+        isVisible: true,
+        orderIndex: 3,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['adminHomepageSections'] });
+      queryClient.invalidateQueries({ queryKey: ['homepageSections'] });
+      toast.success('Bagian Perjalanan Siswa di beranda berhasil diperbarui.');
+    },
+    onError: (err: any) => {
+      toast.error(err.message || 'Gagal menyimpan bagian Perjalanan Siswa.');
     },
   });
 
@@ -385,8 +480,201 @@ export const AdminHomepageEditorPage: React.FC = () => {
             ) : (
               <Save className="w-4 h-4" />
             )}
-            <span>{saveHeroMutation.isPending ? 'Menyimpan...' : 'Simpan Semua Pengaturan'}</span>
+            <span>{saveHeroMutation.isPending ? 'Menyimpan...' : 'Simpan Pengaturan Hero'}</span>
           </button>
+        </div>
+      </form>
+
+      {/* ================================================================= */}
+      {/* FORM 2: STATISTIK SEKOLAH (4 KOLOM)                               */}
+      {/* ================================================================= */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          saveStatsMutation.mutate();
+        }}
+        className="p-6 md:p-8 rounded-3xl bg-white border border-gray-100 shadow-xs space-y-6"
+      >
+        <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700">
+              <BarChart3 className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-gray-900">Statistik Sekolah</h3>
+              <p className="text-[11px] text-gray-500">
+                Ubah angka, judul, dan keterangan 4 kartu statistik di halaman beranda.
+              </p>
+            </div>
+          </div>
+          <button
+            type="submit"
+            disabled={saveStatsMutation.isPending}
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
+          >
+            {saveStatsMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+            <span>{saveStatsMutation.isPending ? 'Menyimpan...' : 'Simpan Statistik'}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {statsItems.map((item, idx) => (
+            <div key={idx} className="p-4 rounded-2xl bg-slate-50/70 border border-gray-200/80 space-y-3">
+              <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">
+                Kartu Statistik #{idx + 1}
+              </span>
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[11px] font-semibold text-gray-700 mb-1">Angka</label>
+                  <input
+                    type="text"
+                    required
+                    value={item.value}
+                    onChange={(e) => {
+                      const next = [...statsItems];
+                      next[idx] = { ...next[idx], value: e.target.value };
+                      setStatsItems(next);
+                    }}
+                    placeholder="750+"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-forest-900 focus:outline-none focus:border-forest-700"
+                  />
+                </div>
+                <div className="col-span-2">
+                  <label className="block text-[11px] font-semibold text-gray-700 mb-1">Judul</label>
+                  <input
+                    type="text"
+                    required
+                    value={item.label}
+                    onChange={(e) => {
+                      const next = [...statsItems];
+                      next[idx] = { ...next[idx], label: e.target.value };
+                      setStatsItems(next);
+                    }}
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-900 focus:outline-none focus:border-forest-700"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-gray-700 mb-1">Keterangan Singkat</label>
+                <input
+                  type="text"
+                  value={item.desc}
+                  onChange={(e) => {
+                    const next = [...statsItems];
+                    next[idx] = { ...next[idx], desc: e.target.value };
+                    setStatsItems(next);
+                  }}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs text-gray-700 focus:outline-none focus:border-forest-700"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </form>
+
+      {/* ================================================================= */}
+      {/* FORM 3: PERJALANAN SISWA ("DARI AKAR MENUJU MASA DEPAN")          */}
+      {/* ================================================================= */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          saveJourneyMutation.mutate();
+        }}
+        className="p-6 md:p-8 rounded-3xl bg-white border border-gray-100 shadow-xs space-y-6"
+      >
+        <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-xl bg-forest-50 text-forest-800">
+              <Compass className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-gray-900">Perjalanan Siswa (5 Tahap)</h3>
+              <p className="text-[11px] text-gray-500">
+                Ubah judul, subjudul, dan 5 kartu tahapan alur pembelajaran di beranda.
+              </p>
+            </div>
+          </div>
+          <button
+            type="submit"
+            disabled={saveJourneyMutation.isPending}
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
+          >
+            {saveJourneyMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+            <span>{saveJourneyMutation.isPending ? 'Menyimpan...' : 'Simpan Perjalanan Siswa'}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-gray-700 mb-1">Label Badge</label>
+            <input
+              type="text"
+              value={journeyBadge}
+              onChange={(e) => setJourneyBadge(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-forest-700"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-xs font-semibold text-gray-700 mb-1">Judul Utama *</label>
+            <input
+              type="text"
+              required
+              value={journeyTitle}
+              onChange={(e) => setJourneyTitle(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-none focus:border-forest-700"
+            />
+          </div>
+          <div className="md:col-span-3">
+            <label className="block text-xs font-semibold text-gray-700 mb-1">Subjudul / Deskripsi</label>
+            <textarea
+              rows={2}
+              value={journeySubtitle}
+              onChange={(e) => setJourneySubtitle(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-forest-700"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+          {journeySteps.map((step, idx) => (
+            <div key={idx} className="p-3.5 rounded-2xl bg-forest-50/50 border border-forest-100 space-y-2.5">
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={step.step}
+                  onChange={(e) => {
+                    const next = [...journeySteps];
+                    next[idx] = { ...next[idx], step: e.target.value };
+                    setJourneySteps(next);
+                  }}
+                  className="w-12 px-2 py-1 rounded-lg border border-gray-200 bg-white text-xs font-bold text-emerald-700 text-center"
+                />
+                <input
+                  type="text"
+                  required
+                  value={step.title}
+                  onChange={(e) => {
+                    const next = [...journeySteps];
+                    next[idx] = { ...next[idx], title: e.target.value };
+                    setJourneySteps(next);
+                  }}
+                  placeholder="Judul"
+                  className="w-full px-2.5 py-1 rounded-lg border border-gray-200 bg-white text-xs font-bold text-gray-900"
+                />
+              </div>
+              <textarea
+                rows={4}
+                required
+                value={step.desc}
+                onChange={(e) => {
+                  const next = [...journeySteps];
+                  next[idx] = { ...next[idx], desc: e.target.value };
+                  setJourneySteps(next);
+                }}
+                className="w-full px-2.5 py-2 rounded-lg border border-gray-200 bg-white text-[11px] text-gray-700 leading-relaxed focus:outline-none focus:border-forest-700"
+              />
+            </div>
+          ))}
         </div>
       </form>
     </div>

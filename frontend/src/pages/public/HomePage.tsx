@@ -97,6 +97,49 @@ export const HomePage: React.FC = () => {
     queryFn: () => api.get('/public/homepage'),
   });
 
+  const statsSection = sections?.find((s) => s.sectionKey === 'stats');
+  let statsItems = [
+    { value: '750+', label: 'Siswa Berprestasi', desc: 'Generasi muda vokasi tangguh' },
+    { value: '5', label: 'Program Keahlian', desc: 'Sesuai kebutuhan masa depan' },
+    { value: '45+', label: 'Mitra Industri (DUDI)', desc: 'Kemitraan magang & kerja' },
+    { value: '88%', label: 'Serapan Kerja & Usaha', desc: 'Bekerja, Melanjutkan, Wirausaha' },
+  ];
+  if (statsSection?.content) {
+    try {
+      const parsed = JSON.parse(statsSection.content);
+      if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+        statsItems = parsed.items;
+      }
+    } catch {
+      // use default stats
+    }
+  }
+
+  const journeySection = sections?.find((s) => s.sectionKey === 'journey');
+  let journeyBadge = 'Perjalanan Siswa';
+  const journeyTitle = journeySection?.title || 'Dari Akar Menuju Masa Depan';
+  const journeySubtitle =
+    journeySection?.subtitle ||
+    'Alur pembelajaran transformatif membimbing siswa dari pengetahuan dasar hingga siap menjadi pionir industri dan wirausahawan mandiri.';
+  let journeySteps = [
+    { step: '01', title: 'Belajar', desc: 'Penguatan pondasi teori, karakter luhur, dan pemahaman kejuruan.' },
+    { step: '02', title: 'Praktik', desc: 'Asah keterampilan nyata di bengkel, laboratorium komputer, dan lahan pertanian modern.' },
+    { step: '03', title: 'Berkarya', desc: 'Menciptakan prototipe, produk bernilai jual, dan solusi kreatif.' },
+    { step: '04', title: 'Berwirausaha', desc: 'Mengelola pemasaran digital, analisa pasar, dan unit Teaching Factory.' },
+    { step: '05', title: 'Dunia Kerja', desc: 'Terserap di industri mitra atau merintis usaha mandiri dengan keahlian teruji.' },
+  ];
+  if (journeySection?.content) {
+    try {
+      const parsed = JSON.parse(journeySection.content);
+      if (parsed.badge) journeyBadge = parsed.badge;
+      if (Array.isArray(parsed.steps) && parsed.steps.length > 0) {
+        journeySteps = parsed.steps;
+      }
+    } catch {
+      // use default journey
+    }
+  }
+
   const { data: programs } = useQuery<ProgramItem[]>({
     queryKey: ['publicPrograms'],
     queryFn: () => api.get('/public/programs'),
@@ -309,34 +352,19 @@ export const HomePage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="glass-card p-8 sm:p-12 rounded-3xl border border-forest-100/80 shadow-md">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-forest-100">
-            <div className="pt-4 lg:pt-0">
-              <p className="editorial-title text-4xl sm:text-5xl font-extrabold text-forest-900">
-                750+
-              </p>
-              <p className="text-sm font-bold text-forest-800 mt-2">Siswa Berprestasi</p>
-              <p className="text-xs text-gray-500 mt-0.5">Generasi muda vokasi tangguh</p>
-            </div>
-            <div className="pt-4 lg:pt-0 lg:pl-8">
-              <p className="editorial-title text-4xl sm:text-5xl font-extrabold text-forest-900">
-                5
-              </p>
-              <p className="text-sm font-bold text-forest-800 mt-2">Program Keahlian</p>
-              <p className="text-xs text-gray-500 mt-0.5">Sesuai kebutuhan masa depan</p>
-            </div>
-            <div className="pt-4 lg:pt-0 lg:pl-8">
-              <p className="editorial-title text-4xl sm:text-5xl font-extrabold text-forest-900">
-                45+
-              </p>
-              <p className="text-sm font-bold text-forest-800 mt-2">Mitra Industri (DUDI)</p>
-              <p className="text-xs text-gray-500 mt-0.5">Kemitraan magang & kerja</p>
-            </div>
-            <div className="pt-4 lg:pt-0 lg:pl-8">
-              <p className="editorial-title text-4xl sm:text-5xl font-extrabold text-emerald-700">
-                88%
-              </p>
-              <p className="text-sm font-bold text-forest-800 mt-2">Serapan Kerja & Usaha</p>
-              <p className="text-xs text-gray-500 mt-0.5">Bekerja, Melanjutkan, Wirausaha</p>
-            </div>
+            {statsItems.map((stat, idx) => (
+              <div key={idx} className={`pt-4 lg:pt-0 ${idx > 0 ? 'lg:pl-8' : ''}`}>
+                <p
+                  className={`editorial-title text-4xl sm:text-5xl font-extrabold ${
+                    idx === statsItems.length - 1 ? 'text-emerald-700' : 'text-forest-900'
+                  }`}
+                >
+                  {stat.value}
+                </p>
+                <p className="text-sm font-bold text-forest-800 mt-2">{stat.label}</p>
+                <p className="text-xs text-gray-500 mt-0.5">{stat.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -423,27 +451,21 @@ export const HomePage: React.FC = () => {
       <section className="bg-forest-900 text-white py-20 px-4 sm:px-6 lg:px-8 rounded-3xl max-w-7xl mx-auto">
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
           <span className="px-3 py-1 rounded-full bg-forest-800 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-            Perjalanan Siswa
+            {journeyBadge}
           </span>
           <h2 className="editorial-title text-3xl sm:text-4xl font-bold tracking-tight">
-            Dari Akar Menuju Masa Depan
+            {journeyTitle}
           </h2>
           <p className="text-xs sm:text-sm text-cream-200/80 leading-relaxed font-light">
-            Alur pembelajaran transformatif membimbing siswa dari pengetahuan dasar hingga siap menjadi pionir industri dan wirausahawan mandiri.
+            {journeySubtitle}
           </p>
         </div>
 
         {/* 5 Steps Flow */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
-          {[
-            { step: '01', title: 'Belajar', desc: 'Penguatan pondasi teori, karakter luhur, dan pemahaman kejuruan.' },
-            { step: '02', title: 'Praktik', desc: 'Asah keterampilan nyata di bengkel, laboratorium komputer, dan lahan pertanian modern.' },
-            { step: '03', title: 'Berkarya', desc: 'Menciptakan prototipe, produk bernilai jual, dan solusi kreatif.' },
-            { step: '04', title: 'Berwirausaha', desc: 'Mengelola pemasaran digital, analisa pasar, dan unit Teaching Factory.' },
-            { step: '05', title: 'Dunia Kerja', desc: 'Terserap di industri mitra atau merintis usaha mandiri dengan keahlian teruji.' },
-          ].map((item, idx) => (
+          {journeySteps.map((item, idx) => (
             <div
-              key={item.step}
+              key={`${item.step}-${idx}`}
               className="p-6 rounded-2xl bg-forest-800/60 border border-forest-700/60 backdrop-blur-md flex flex-col justify-between space-y-4 hover:border-emerald-500/50 transition-colors"
             >
               <div>
